@@ -68,6 +68,19 @@ class CheckMarketplaceTest(unittest.TestCase):
         self.write_entry_files()
         self.assertEqual(self.errors(), [])
 
+    def test_readme_row_must_match_the_pinned_commit_and_version(self):
+        e = entry(); e["version"] = "2.5.1"
+        self.write_manifest([e])
+        self.write_entry_files()
+        head = "| Name | Upstream | Commit (version) | What |\n| --- | --- | --- | --- |\n"
+        readme = self.root / "README.md"
+        readme.write_text(head + f"| demo | [acme/demo](x) | `{SHA[:7]}` (2.5.1) | Demo. |\n")
+        self.assertEqual(self.errors(), [])
+        readme.write_text(head + f"| demo | [acme/demo](x) | `{OTHER_SHA[:7]}` (2.5.1) | Demo. |\n")
+        self.assert_error("README.md row for 'demo' shows commit")
+        readme.write_text(head + f"| demo | [acme/demo](x) | `{SHA[:7]}` (2.1.5) | Demo. |\n")
+        self.assert_error("README.md row for 'demo' shows version 2.1.5")
+
     def test_inline_skills_entry_needs_strict_false(self):
         e = entry(); e["skills"] = ["./demo"]
         self.write_manifest([e])

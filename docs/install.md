@@ -49,14 +49,18 @@ Plugins installed this way stay on that machine and are not added to your
 claude.ai account. Plugins added in claude.ai arrive in Claude Code as
 `@synced` on their own; do not install the same plugin both ways.
 
-Toolbox is listed only in this marketplace. Since Creative Studio 1.163.1,
-Studio's marketplace no longer carries its own copy: Studio depends on
-`toolbox@framecore-works-toolbox`, so add this marketplace before installing
-Studio and Claude Code installs Toolbox with it. Up to Studio 1.163.0 Studio's
-marketplace had a second copy (`toolbox@framecore-works`), which showed Toolbox
-twice in the Claude apps. If that copy is still installed, or shows "failed to
-load", run `claude plugin uninstall toolbox@framecore-works` and keep
-`toolbox@framecore-works-toolbox`. Do not run `claude plugin prune` while
-Studio is installed: it can remove Studio's Toolbox.
+Toolbox has two routes; use one, never both:
+
+- **With Creative Studio** (Studio 1.180.7 and later): Studio's marketplace
+  `framecore-works` lists Toolbox and installs it as Studio's dependency,
+  `toolbox@framecore-works`. Add this marketplace only for the catalog
+  entries, and do not install `toolbox@framecore-works-toolbox` next to it.
+- **Toolbox alone:** install `toolbox@framecore-works-toolbox` from this
+  marketplace.
+
+If `claude plugin list` shows both `toolbox@framecore-works` and
+`toolbox@framecore-works-toolbox`, keep the one from the marketplace you use
+and uninstall the other. Do not run `claude plugin prune` while Studio is
+installed: it can remove Studio's Toolbox.
 
 Per-plugin setup, options and full removal steps are in `docs/<name>.md`.

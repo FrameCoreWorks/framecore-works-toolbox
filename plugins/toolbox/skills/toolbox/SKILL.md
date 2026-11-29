@@ -117,7 +117,10 @@ in order, say in one plain sentence what will be added and where, then follow
   session (for example from the phone) the install lasts only for that
   session's container; to keep an entry, guide the user step by step to add
   the marketplace `FrameCoreWorks/framecore-works-toolbox` once under
-  Customize > Plugins in claude.ai and turn the entry on there.
+  Customize > Plugins in claude.ai and turn the entry on there. With
+  Creative Studio installed, Toolbox itself comes from Studio's marketplace
+  (`toolbox@framecore-works`): add the Toolbox marketplace only for catalog
+  entries and never install or turn on `toolbox` from it a second time.
 - Claude apps (claude.ai, desktop chat, Cowork): guide the user step by step
   through Customize > Plugins (add the marketplace once, then each entry).
 - App notes and Earshot's engine: give their own steps (docs link; Earshot
@@ -310,7 +313,7 @@ read that file before any Earshot step. Discovery for other plugins is
 ### pinterest-references
 
 - Use: Ask for a moodboard, style research or a reference pack; the skill searches Pinterest and saves picked pins into `references/pinterest/` with a `.reference.json` (pin link, author, query, date).
-- Watch out: References only: Pinterest images belong to their authors and never go into finished work (use Open Assets for usable media). Needs Google Chrome in its standard place; the server sets an ordinary Chrome user agent to read pinterest.com without signing in (owner exception recorded in the review).
+- Watch out: References only: Pinterest images belong to their authors and never go into finished work (use Open Assets for usable media). Needs Google Chrome in its standard place; the server sets an ordinary Chrome user agent to read pinterest.com without signing in (owner exception recorded in the review). Pinterest's terms restrict automated collection: say so when offering it, install it only on an explicit opt-in, and keep searches small and occasional.
 - Review: https://github.com/FrameCoreWorks/framecore-works-toolbox/blob/main/reviews/pinterest-references.md
 
 ### rife-interpolate

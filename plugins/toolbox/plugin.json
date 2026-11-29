@@ -1,7 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "toolbox",
-  "version": "1.18.2",
+  "version": "1.18.3",
+  "license": "Apache-2.0",
   "description": "Browse reviewed FrameCore Works tools by task, check their installation route, and run the built-in Earshot audio capability.",
   "author": {
     "name": "FrameCore Works",
@@ -22,7 +23,7 @@
         "developerName": "FrameCore Works",
         "category": "Productivity",
         "capabilities": [],
-        "defaultPrompt": "Pokaż narzędzia Toolboxa i sposób ich instalacji w tym środowisku."
+        "defaultPrompt": "Show the Toolbox tools and how to install them here."
       },
       "onboardingSkill": "./skills/toolbox/SKILL.md"
     }
