@@ -1,5 +1,17 @@
 # Changes
 
+## Toolbox 1.18.3 — 2026-11-29
+
+Trigger: two independent audits of the five FrameCore Works repositories (2026-11-29), each finding checked at the source first.
+
+- `scripts/check_marketplace.py` compares the README's commit and version cells with the manifest (test first); it found the one stale row, `taste-skill` `12af471` (2.1.5), now `f6b7657` (2.5.1).
+- CI: job timeout, checkout without persisted credentials, the portable check and `claude plugin validate --strict` (Claude Code 2.1.296, as in the other repositories) for the root marketplace and every local plugin; `test_distribution.py` covers `pinterest-references` too.
+- Every local plugin manifest declares `"license": "Apache-2.0"` (our wrappers and index; upstream licences stay in each `UPSTREAM.md` and review). Toolbox's starter prompt is in English, like the rest of the repository.
+- `pinterest-references`: the index and README say it is an explicit opt-in and that Pinterest's terms restrict automated collection.
+- One route per Studio user: `docs/install.md` and the index skill say that with Creative Studio, Toolbox comes from Studio's marketplace (`toolbox@framecore-works`) and the Toolbox marketplace is added only for catalog entries.
+- Not changed after checking: the Codex manifests of `rea` and `pinterest-references` point to `./.mcp.json` on purpose (Codex's format; the portable `mcp.json` is validated against it); `apps.json` is empty but the index's "Needs your computer" block applies only when a row exists. Release tags start at v1.15.1; earlier versions stay untagged as history.
+- Checks: `python3 -m unittest discover -s tests`, `python3.12 -m unittest discover -s tests/earshot -p '*_test.py'`, `python3 scripts/check_marketplace.py`, the portable check for 4 plugins and `claude plugin validate --strict` (Claude Code 2.1.332) in the Claude cloud sandbox. claude.ai install `NOT_RUN`; Codex and ChatGPT Work `NOT_RUN`.
+
 ## Toolbox 1.18.2 — 2026-11-27
 
 Trigger: defect seen in real use, the first run on the owner's Mac (2026-11-27): the Mac's ffmpeg rejected `-vsync 0` in the frame extract, so `run` stopped before RIFE started.

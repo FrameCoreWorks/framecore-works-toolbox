@@ -1,6 +1,7 @@
 {
   "name": "rea",
   "version": "6.5.0",
+  "license": "Apache-2.0",
   "description": "REA (Reverse Engineer Anything) by morluto, wrapped by FrameCore Works: evidence-backed reverse engineering of apps, sites and binaries you may analyse, through the pinned rea-agents 6.5.0 MCP server. No setup command, no unpinned packages.",
   "author": {
     "name": "FrameCore Works",

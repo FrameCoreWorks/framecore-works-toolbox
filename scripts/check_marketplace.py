@@ -290,6 +290,27 @@ def check_skill_descriptions(root, errors):
             errors.append(f"{rel}: description must not contain angle brackets (claude.ai strips them)")
 
 
+README_ROW = re.compile(r"^\|\s*([a-z0-9-]+)\s*\|[^|]*\|\s*`([0-9a-f]{7,40})`\s*\(([^);]+)")
+
+
+def check_readme(root, entries, errors):
+    """README catalog rows of pinned upstream entries show the manifest's commit and version."""
+    readme = root / "README.md"
+    if not readme.is_file():
+        return
+    for line in readme.read_text(encoding="utf-8").splitlines():
+        m = README_ROW.match(line)
+        if not m or m.group(1) not in entries:
+            continue
+        name, short, version = m.group(1), m.group(2), m.group(3).strip()
+        entry = entries[name]
+        sha = pinned_sha(entry.get("source")) if isinstance(entry.get("source"), dict) else None
+        if sha and not sha.startswith(short):
+            errors.append(f"README.md row for '{name}' shows commit {short}, the manifest pins {sha[:7]}")
+        if sha and entry.get("version") and version != entry["version"]:
+            errors.append(f"README.md row for '{name}' shows version {version}, the manifest has {entry['version']}")
+
+
 def check(root):
     root = Path(root)
     errors = []
@@ -350,6 +371,7 @@ def check(root):
         apps = check_apps(root, {**listed, **builtins}, errors)
         check_index(root, {**apps, **builtins, **listed}, errors)
 
+    check_readme(root, entries, errors)
     check_skill_descriptions(root, errors)
 
     for zip_path in root.rglob("*.zip"):
