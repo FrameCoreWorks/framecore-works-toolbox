@@ -1,5 +1,14 @@
 # Changes
 
+## Toolbox 1.19.0 — 2026-12-03
+
+Trigger: bounded task the owner opened on 2026-12-03 (OK for "odsiew SFX Toolbox" and "pomiar głośności"): the proposals from the 2026-11-30 motion research handover (screen bad sound effects, set their level against the music, check loudnorm's `normalization_type` because ffmpeg can silently compress) and the 2026-12-02 review of 102 finished reels (12 masters over 0 dBTP, several far too quiet; new rule: every master is measured before delivery).
+
+- New Earshot script `capabilities/earshot/scripts/audio_gate.py` (our own code, ffmpeg only, no runtime, models, packages or network): `screen` rejects boomy (over 65% of power under 150 Hz), hissy (over 35% over 8 kHz), too long (whoosh or riser over 1.2 s, other one-shots over 2.5 s) and clipping effects and, with `--bed`, gives each a starting `gain_db` against the music; `master` gates -14 LUFS +- 1 and true peak <= -1 dBTP and reports whether a linear two-pass loudnorm is possible (`normalization_type`); `loudnorm-check` reads a render log and fails unless the mode was `linear`.
+- `references/earshot/earshot.md`, the index skill's Earshot routing, `capabilities.json` (`separate_tools.audio_gate`), the Earshot review (with Improvement evidence rows) and docs describe it. New `tests/earshot/audio_gate_test.py` (8 tests, generated audio).
+- Not changed: no sound packs added to the repository; Earshot's pinned engine and its consent rules are untouched.
+- Checks: see the handover `docs/handover-claude-code-2026-12-03.md`. Real reels NOT_RUN; claude.ai install NOT_RUN; Codex and ChatGPT Work NOT_RUN.
+
 ## Toolbox 1.18.3 — 2026-11-29
 
 Trigger: two independent audits of the five FrameCore Works repositories (2026-11-29), each finding checked at the source first.

@@ -123,6 +123,19 @@ onsets per second is rejected, also when nothing passes; then layer a passing lo
 or say the bank has no fit and offer `forge` or recorded sound (section 5). Report for each pick its readings (z, onsets per second, bands) and the candidates rejected and why; the user's
 ears decide taste.
 
+**Screen effects and gate a master (ffmpeg only, no runtime or models).** `python3 <plugin>/scripts/audio_gate.py
+screen <folder or files> [--bed music.wav] [--over-bed 4] [--json]` rejects boomy (over 65% of power under 150 Hz),
+hissy (over 35% over 8 kHz), too long (a whoosh, swish or riser over 1.2 s of sound, any other one-shot over 2.5 s;
+`--max-len` overrides) and clipping (true peak over -0.1 dBTP) effects, marks too quiet ones `fix_gain`, and with
+`--bed` gives each effect a `gain_db` that puts its loudest 50 ms at the bed's RMS plus `--over-bed` dB, a starting
+level to check in the mix. Run it on a downloaded or rendered pack before choosing by listening: it removes the
+obvious misses, it does not pick. `python3 <plugin>/scripts/audio_gate.py master <file>` is the delivery gate for every
+master, also one from a generator or another tool: -14 LUFS +- 1 and true peak at or under -1 dBTP (flags change the
+target only when the platform or the user asks). It also runs ffmpeg's two-pass `loudnorm` with `linear=true` to null
+and reports `normalization_type`: `dynamic` means that fix would silently compress the dynamics; lower the peaks first.
+After any `loudnorm` render with `print_format=json`, `audio_gate.py loudnorm-check <log>` exits 1 unless the mode was
+`linear`. Report the numbers, never "sounds fine".
+
 **Make or fit a sound in code.** `forge <recipe> --refs <real refs> --budget 144 --reps 2 --tone 1.5 --keep 4
 --robust 8 --dir <round>` improves a code recipe by listening; `fit <recording> -o recipe.py` turns a recording into
 a recipe with knobs. Say plainly that the search satisfies Earshot's own models: judge by the model-free tone

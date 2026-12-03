@@ -107,6 +107,10 @@ engine commit differs from the pin is `unavailable`.
 
 Ask Toolbox to measure audio, choose effects, render a sound kit or review sync.
 Readiness, computed measurements and actual human listening are separate facts.
+`capabilities/earshot/scripts/audio_gate.py` needs only ffmpeg: `screen` sorts a
+sound-effect pack (boomy, hissy, too long, clipping) and suggests a level against
+the music; `master` checks a finished file against -14 LUFS and -1 dBTP and says
+whether loudnorm could fix it without compressing.
 For a caller's task, `capabilities/earshot/scripts/envelope.py` runs one operation
 and writes a validated `framecore-task-result/1`. Pass local recordings and
 metadata as documented in the
