@@ -118,10 +118,23 @@ Locks were resolved from package metadata with builds disabled: 37 light package
 - `import_source_record.py` refuses outputs anywhere inside the Toolbox plugin.
 - No new network host, hook or MCP server. Upstream code is still not copied.
 
+## Sound-effect screen and master gate (Toolbox 1.19.0)
+
+- New `capabilities/earshot/scripts/audio_gate.py`, our own code (no upstream text or code copied). It
+  runs only local `ffmpeg`/`ffprobe` analysis passes to null (`astats`, `ebur128`, `silencedetect`,
+  band filters, `loudnorm` measurement); no network, no Python packages, no writes besides stdout.
+- `screen` rejects boomy, hissy, too long and clipping effects and suggests a gain against a music
+  bed; `master` gates -14 LUFS +- 1 and true peak <= -1 dBTP and reports loudnorm's
+  `normalization_type`; `loudnorm-check` reads a render log. Trigger: owner OK 2026-12-03 for the
+  proposals from the 2026-11-30 motion research handover (SFX screen, loudnorm mode check) and the
+  2026-12-02 review of 102 finished reels (12 masters over 0 dBTP, several far too quiet).
+
 ## Improvement evidence
 
 | Repository / task | Improvement | Verification |
 | --- | --- | --- |
+| FrameMotion / FrameCut deliveries (masters from any tool) | One measured gate (-14 LUFS, TP <= -1) and a check that loudnorm stayed linear | `tests/earshot/audio_gate_test.py` PASS on generated audio (python3.12, ffmpeg 6.1); real reels NOT_RUN |
+| Sound-effect packs from Open Assets or the Earshot bank | Obvious misses (boomy, hissy, too long, clipping) removed before listening | Same tests; thresholds are starting values, not tuned on a client film (NOT_RUN) |
 | Creative Studio motion sound (cue effects, sync check) | One engine route through Toolbox instead of three (Studio launcher, separate plugin, local binary) | Launcher tests PASS (python3.12, `tests/earshot/`); Studio routing change is Stage 4, NOT_RUN here |
 | Existing runtime on the owner's Mac (pinned engine, off-lock packages) | Reported as `unlocked_legacy` with `lock_conformance: mismatch` instead of silently `ready_full`; models reusable without a 1.1 GB download | Fixture tests PASS; the real Mac root NOT_RUN |
 | Studio task handoff | Results come back as validated `framecore-task-result/1` with hashes | `envelope_test.py` PASS; Studio intake NOT_RUN |

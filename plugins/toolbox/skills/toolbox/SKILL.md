@@ -188,7 +188,8 @@ read that file before any Earshot step. Discovery for other plugins is
 `capabilities.json` in the plugin root.
 
 - Route here: a request to measure, hear, choose, compare or sync-check
-  audio, trim a sound-effect take, render cue sound effects from the Earshot bank, or a
+  audio, trim a sound-effect take, render cue sound effects from the Earshot bank, screen a
+  sound-effect pack (boomy, hissy, too long) or gate a master's loudness before delivery, or a
   `framecore-task-request/1` with `provider.capability: "earshot"`.
 - First run `status --json` with the launcher named in the instructions.
   Setup, model downloads, model reuse from another root and adding source
