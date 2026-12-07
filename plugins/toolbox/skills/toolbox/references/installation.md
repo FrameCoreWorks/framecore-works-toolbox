@@ -9,8 +9,8 @@ to its printed plan. Installing Toolbox does not install the engine or models.
 
 | Host | Catalog installation | An individual tool |
 | --- | --- | --- |
-| Claude apps / Cowork | Add the FrameCoreWorks/framecore-works-toolbox marketplace (Customize > Plugins), then add `toolbox` | Add the selected reviewed entry through that marketplace |
-| Claude Code | `claude plugin marketplace add FrameCoreWorks/framecore-works-toolbox`, then `claude plugin install toolbox@framecore-works-toolbox` | `claude plugin install <entry>@framecore-works-toolbox`, with its reviewed setup requirements; in a cloud session it lasts only for that container, so also give the claude.ai step above to keep it |
+| Claude apps / Cowork | With Creative Studio: nothing to add, Toolbox comes from Studio's marketplace `framecore-works` (turn on `toolbox` there). Toolbox alone: add the FrameCoreWorks/framecore-works-toolbox marketplace (Customize > Plugins), then add `toolbox` | Add the selected reviewed entry through that marketplace |
+| Claude Code | With Creative Studio: installing Studio already installs `toolbox@framecore-works`; never install `toolbox@framecore-works-toolbox` next to it. Toolbox alone: `claude plugin marketplace add FrameCoreWorks/framecore-works-toolbox`, then `claude plugin install toolbox@framecore-works-toolbox` | `claude plugin install <entry>@framecore-works-toolbox`, with its reviewed setup requirements; in a cloud session it lasts only for that container, so also give the claude.ai step above to keep it |
 | ChatGPT Work | One portable Toolbox ZIP saved with Plugin Creator | Its own private plugin, saved with Plugin Creator from the upstream's skill files ([below](#chatgpt-work-an-entry-as-a-private-plugin)) |
 | Codex | Complete local package through the observed plugin route, or the repository's native-entry helper | Inspect the tool's own supported plugin/skill route and runtime requirements |
 

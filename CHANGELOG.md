@@ -1,5 +1,12 @@
 # Changes
 
+## Toolbox 1.19.1 — 2026-12-07
+
+Trigger: owner request 2026-12-07 ("zrób tak, żeby Toolbox był częścią marketplace'u i doinstalowywał się razem z główną"). Checked first: Studio's marketplace `framecore-works` already lists `toolbox` (git-subdir of this repository, following `main`) and names it as Studio's dependency; a fresh Studio install in an isolated Claude Code 2.1.337 configuration brought `toolbox@framecore-works` 1.19.0 with FrameMotion and FrameCut. The gap was in the text: the README's Claude routes, `INSTALL.md` and the index's `references/installation.md` (what the model reads when asked to install Toolbox) gave only this repository's marketplace for `toolbox`, inviting a second copy next to Studio's.
+
+- Those three places now say that with Creative Studio, Toolbox comes from Studio's marketplace (`toolbox@framecore-works`) and this marketplace is added only for catalog entries; Toolbox alone still installs `toolbox@framecore-works-toolbox` from here. No manifest entry changed.
+- Checks: see the PR. claude.ai install NOT_RUN; Codex and ChatGPT Work NOT_RUN.
+
 ## Toolbox 1.19.0 — 2026-12-03
 
 Trigger: bounded task the owner opened on 2026-12-03 (OK for "odsiew SFX Toolbox" and "pomiar głośności"): the proposals from the 2026-11-30 motion research handover (screen bad sound effects, set their level against the music, check loudnorm's `normalization_type` because ffmpeg can silently compress) and the 2026-12-02 review of 102 finished reels (12 masters over 0 dBTP, several far too quiet; new rule: every master is measured before delivery).
