@@ -1,6 +1,6 @@
 # FrameCore Works Toolbox
 
-FrameCore Works tool catalog for **Claude, ChatGPT Work and Codex**, maintained
+FrameCore Works tool catalog for **Claude, Codex and ChatGPT**, maintained
 in a public GitHub repository. The repository remains a Claude marketplace;
 its `toolbox` catalog is also an independently installable portable plugin.
 
