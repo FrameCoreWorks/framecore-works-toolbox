@@ -163,7 +163,7 @@ the index lists it under the matching heading:
 
 | Slug | Heading in the index | For |
 | ---- | -------------------- | --- |
-| `creative` | Creative | motion graphics, video editing, image, audio, art and gallery sources, other creative production |
+| `creative` | Creative | video editing, image, audio, art and gallery sources, other creative production |
 | `dev-tools` | Dev tools | coding, code review, repo and workflow organisation |
 | `marketing` | Marketing & growth | SEO, CRO, copy, ads, social, sales, product and business strategy |
 
