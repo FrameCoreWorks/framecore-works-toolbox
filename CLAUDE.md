@@ -271,8 +271,8 @@ record it as NOT_RUN until the owner reports the result.
 
 ## Maintainer tooling
 
-The owner keeps these Anthropic plugins active for work on this repo. Use
-them as follows:
+When these plugins are installed in the session, use them as follows; when one
+is missing, continue without it and say so:
 
 - superpowers: `brainstorming` before changing rules, layout or the check
   script; `test-driven-development` for `scripts/check_marketplace.py`;
