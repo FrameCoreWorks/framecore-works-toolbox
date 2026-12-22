@@ -10,3 +10,9 @@ Toolbox 1.20.0 adds the Earshot sound map (CHANGELOG, `docs/verification.md`).
 - Known limits worth work only on a real report: quiet music under a voice, singing read as voice over music, long echo
   times, hum far under a voice.
 - NOT_RUN: macOS, human listening, a client film.
+
+## Toolbox 1.21.0
+
+`hallmark` and `sepia` updated. Waiting for the owner: `taste-skill` 2.6.0 (bada7b7), `marketing-skills` 2.14.65
+(52e78c7), `antislop` 4.1.4 (39f240b); reasons in the CHANGELOG. Candidates for new entries were reviewed as data and
+are listed for the owner outside the repository; none is added without a yes.

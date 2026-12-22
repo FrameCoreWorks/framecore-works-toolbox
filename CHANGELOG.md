@@ -1,5 +1,16 @@
 # Changes
 
+## Toolbox 1.21.0 — 2026-12-22
+
+Trigger: owner request 2026-12-22 (evaluation of all five plugins; "teraz to co w kolejce Toolbox i Open Assets jedź"), package 12 of the approved plan.
+
+- Every third-party plugin entry was compared with its upstream's current commit, as data. All licences are still MIT.
+- `hallmark` 7ec8682 to 04977e1 (still 2.0.0): fixes to screenshot checks, the slop linter and image batches, two new themes. `sepia` fb06be7 to c2d7c3d (0.12.4 to 0.14.0): a rewrite no longer adds doubts or verdicts, quotes are protected. No new hooks, hosts or installs in either.
+- Held at the current pin until the owner decides: `taste-skill` 2.6.0 (skill folder grows from about 39 to 122 MB and its Stop hook script was largely rewritten), `marketing-skills` 2.14.65 (a new optional script sends requests under crawler user agents such as Googlebot), `antislop` 4.1.4 (a new skill installs unpinned packages, which the reject gate forbids).
+- No update needed: `logo-design` and `wondelai-ux-design` (nothing changed in what we list), `nateherk-design`, `web-quality-skills` (pin is current).
+- Index skill: the menu rule said two blocks and described three; `web-quality-skills` had a command with no skill name.
+- Checks: `docs/verification.md`.
+
 ## Toolbox 1.20.0 — 2026-12-22
 
 Trigger: owner request 2026-12-22 (evaluation of all five plugins: "także tego earshota, żeby lepiej analizował wszystko"), package 4 of the approved plan.

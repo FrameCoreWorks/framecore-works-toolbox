@@ -1,5 +1,18 @@
 # Portable catalog verification
 
+## Toolbox 1.21.0, entry updates and Opus 5.6 trials — 2026-12-22
+
+Baseline: GitHub `main` at `25dec74`, Claude Code cloud container.
+
+- Seven headless trials of 1.20.0 with Opus 5.6, account plugins switched off: bare menu, one category, a need ("24 fps,
+  slow motion"), one entry's details, a loudness check of a file, picking two entries from a phone, and a need the catalog
+  does not cover (client offer as PDF). All seven answers were right: the menu matched the catalog, the gap was admitted,
+  the loudness reading came from a real measurement. The sound map called a pure 440 Hz test tone music; the
+  answer noticed. In the pick trial the install itself was blocked by the trial's permissions, and the answer said so.
+- `sepia` old and new pin on one Polish text: both kept the quote and all facts.
+- Isolated install of `toolbox`, `hallmark` and `sepia` from this repository: PASS, both entries recorded at the new pins.
+- NOT_RUN: upstream tests and scripts, using hallmark, claude.ai, Cowork, Codex and ChatGPT Work.
+
 ## Toolbox 1.20.0, Earshot sound map — 2026-12-22
 
 Baseline: GitHub `main` at `90f28df`, Claude Code cloud container (Linux, Python 3.12, ffmpeg). Recordings were

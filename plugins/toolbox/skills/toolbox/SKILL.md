@@ -52,7 +52,8 @@ Every entry is checked: it works without creating an account and without a requi
 Here is the list. Choose the numbers you want to add:
 <!-- welcome:end -->
 
-2. Two blocks, numbered continuously (1, 2, 3 ... across both):
+2. Two blocks, or three when a `computer` row exists, numbered continuously
+   (1, 2, 3 ... across all of them):
    - **Ready to use** (rows with Runs `ready`): work as soon as they are
      added.
    - **Also installs programs** (rows with Runs `session-install`). Under
@@ -290,7 +291,7 @@ read that file before any Earshot step. Discovery for other plugins is
 
 ### web-quality-skills
 
-- Use: ask to audit or speed up a page, or `/web-quality-skills:`.
+- Use: ask to audit or speed up a page, or `/web-quality-skills:web-quality-audit`.
 - Watch out: no special setup.
 - Review: https://github.com/FrameCoreWorks/framecore-works-toolbox/blob/main/reviews/web-quality-skills.md
 
