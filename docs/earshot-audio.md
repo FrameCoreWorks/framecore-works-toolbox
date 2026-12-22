@@ -111,6 +111,10 @@ Readiness, computed measurements and actual human listening are separate facts.
 sound-effect pack (boomy, hissy, too long, clipping) and suggests a level against
 the music; `master` checks a finished file against -14 LUFS and -1 dBTP and says
 whether loudnorm could fix it without compressing.
+`capabilities/earshot/scripts/sound_map.py` also needs only ffmpeg: `map` describes a
+recording (speech, music, noise, hits, faults with repairs, tempo and bars) in one JSON
+file that FrameCut and FrameMotion can read, `compare` sets it against a reference track,
+`cues` checks sound against picture and `effect` places one sound effect.
 For a caller's task, `capabilities/earshot/scripts/envelope.py` runs one operation
 and writes a validated `framecore-task-result/1`. Pass local recordings and
 metadata as documented in the

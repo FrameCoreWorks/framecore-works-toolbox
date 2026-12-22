@@ -1,5 +1,15 @@
 # Changes
 
+## Toolbox 1.20.0 — 2026-12-22
+
+Trigger: owner request 2026-12-22 (evaluation of all five plugins: "także tego earshota, żeby lepiej analizował wszystko"), package 4 of the approved plan.
+
+- New Earshot script `capabilities/earshot/scripts/sound_map.py` (our own code, ffmpeg and standard library only; no runtime, models or network). `map` writes `framecore-sound-map/1`: speech, music, noise and silence with confidence, loudness, noise under the voice, hits, faults (clipping, hum, noise, rumble, echo, dropouts, one-sided, out of phase) with evidence and a repair, and the music's tempo, bars and sections. `compare` sets a file against a reference track, `cues` measures sound against picture, `effect` places one sound effect.
+- `music_map.py` is a byte-identical copy of FrameCut's file; change it in FrameCut first.
+- `references/earshot/earshot.md`, the index skill, `capabilities.json` (`separate_tools.sound_map`), review and docs describe it. New `tests/earshot/sound_map_test.py` (generated audio).
+- Not changed: Earshot's pinned engine, its locks and its consent rules.
+- Measurements, limits and what was not run: docs/verification.md. macOS, human listening and a client film NOT_RUN; claude.ai install NOT_RUN; Codex and ChatGPT Work NOT_RUN.
+
 ## Toolbox 1.19.1 — 2026-12-07
 
 Trigger: owner request 2026-12-07 ("zrób tak, żeby Toolbox był częścią marketplace'u i doinstalowywał się razem z główną"). Checked first: Studio's marketplace `framecore-works` already lists `toolbox` (git-subdir of this repository, following `main`) and names it as Studio's dependency; a fresh Studio install in an isolated Claude Code 2.1.337 configuration brought `toolbox@framecore-works` 1.19.0 with FrameMotion and FrameCut. The gap was in the text: the README's Claude routes, `INSTALL.md` and the index's `references/installation.md` (what the model reads when asked to install Toolbox) gave only this repository's marketplace for `toolbox`, inviting a second copy next to Studio's.
