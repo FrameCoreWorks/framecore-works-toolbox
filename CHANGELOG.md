@@ -1,5 +1,13 @@
 # Changes
 
+## Toolbox 1.22.0 — 2026-12-22
+
+Trigger: owner decision 2026-12-22 (decision card, "Dodaj z wyjątkiem"), after a 1.21.0 trial in which the catalog had no tool for a client offer as PDF.
+
+- New entry `pdf-design` (Georgi45/pdf-design, MIT, 1.2.0 at a4d5444): offers, reports, one-pagers and 16:9 decks as designed PDFs, printed through a local browser. No hooks, MCP servers, accounts, keys or package installs.
+- Bounded exception to the reject gate, recorded in `CLAUDE.md` and the review: its font download and brand-site reader send a Chrome-like user agent. In our trial Claude ran the font download on its own, so the index says how to avoid it.
+- 14 marketplace entries. Checks: `docs/verification.md`.
+
 ## Toolbox 1.21.0 — 2026-12-22
 
 Trigger: owner request 2026-12-22 (evaluation of all five plugins; "teraz to co w kolejce Toolbox i Open Assets jedź"), package 12 of the approved plan.

@@ -14,7 +14,7 @@
       "metadata": {
         "firstParty": true
       },
-      "version": "1.21.0"
+      "version": "1.22.0"
     },
     {
       "name": "logo-design",
@@ -71,6 +71,21 @@
         "repo": "Nanako0129/sepia",
         "sha": "c2d7c3d47bd5e4ab6bde0bcf78edd8a02526ef37"
       }
+    },
+    {
+      "name": "pdf-design",
+      "description": "Designs client-ready PDFs page by page: offers, reports, one-pagers and 16:9 decks with six themes and a check of every page.",
+      "version": "1.2.0",
+      "category": "creative",
+      "source": {
+        "source": "github",
+        "repo": "Georgi45/pdf-design",
+        "sha": "a4d5444997a1912c13927a3bc08e5f133b29ba94"
+      },
+      "strict": false,
+      "skills": [
+        "./skills/pdf-design"
+      ]
     },
     {
       "name": "web-quality-skills",
