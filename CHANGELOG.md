@@ -1,5 +1,13 @@
 # Changes
 
+## Toolbox 1.22.1 — 2026-12-22
+
+Trigger: Dependabot alerts (owner request 2026-12-22, "zrób to, co dependa pod zalecenia").
+
+- Earshot's optional full engine: `filelock` 4.2.4 to 4.7.0 (hash-locked), which closes the filelock alerts.
+- Not changed: `torch` and `transformers` in the full engine (major upgrades that need the 1.1 GB engine tested
+  against upstream Earshot 0.4.0), and `pillow` (no fixed release for the remaining alert).
+
 ## Toolbox 1.22.0 — 2026-12-22
 
 Trigger: owner decision 2026-12-22 (decision card, "Dodaj z wyjątkiem"), after a 1.21.0 trial in which the catalog had no tool for a client offer as PDF.
