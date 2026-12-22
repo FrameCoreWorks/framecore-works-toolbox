@@ -2,7 +2,7 @@
   "schema": "framecore-capabilities/1",
   "plugin": {
     "name": "toolbox",
-    "version": "1.19.1"
+    "version": "1.20.0"
   },
   "entry_skill": "skills/toolbox/SKILL.md",
   "contract_versions": [
@@ -98,7 +98,8 @@
       },
       "separate_tools": {
         "import_source_record": "capabilities/earshot/scripts/import_source_record.py",
-        "audio_gate": "capabilities/earshot/scripts/audio_gate.py"
+        "audio_gate": "capabilities/earshot/scripts/audio_gate.py",
+        "sound_map": "capabilities/earshot/scripts/sound_map.py"
       }
     }
   ]

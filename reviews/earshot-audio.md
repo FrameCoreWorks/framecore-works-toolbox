@@ -129,10 +129,21 @@ Locks were resolved from package metadata with builds disabled: 37 light package
   proposals from the 2026-11-30 motion research handover (SFX screen, loudnorm mode check) and the
   2026-12-02 review of 102 finished reels (12 masters over 0 dBTP, several far too quiet).
 
+## Sound map (Toolbox 1.20.0)
+
+- New `capabilities/earshot/scripts/sound_map.py`, our own code (no upstream text or code copied), and
+  `music_map.py`, a byte-identical copy of FrameCut's file (hash pinned in the test). Both run local
+  `ffmpeg`/`ffprobe` and the Python standard library; no network, packages or models. Writes: the `--out` file, plus a
+  temporary file removed at the end when a recording is out of phase. The pinned Earshot engine is unchanged.
+- The voice and music weights in the script were fitted here on public-domain and openly licensed recordings; no
+  recording is in the repository. Trigger: owner request 2026-12-22 (evaluation plan, package 4: a better listening
+  Earshot and one map for editing and motion).
+
 ## Improvement evidence
 
 | Repository / task | Improvement | Verification |
 | --- | --- | --- |
+| FrameCut / FrameMotion: understanding a recording before cutting or animating | One file with what is where, faults with repairs, hits and bars, where only the full tier's `timeline` (about 1.1 GB of models) gave sections before | `tests/earshot/sound_map_test.py` PASS on generated audio; measured on real recordings, see docs/verification.md; client film and human listening NOT_RUN |
 | FrameMotion / FrameCut deliveries (masters from any tool) | One measured gate (-14 LUFS, TP <= -1) and a check that loudnorm stayed linear | `tests/earshot/audio_gate_test.py` PASS on generated audio (python3.12, ffmpeg 6.1); real reels NOT_RUN |
 | Sound-effect packs from Open Assets or the Earshot bank | Obvious misses (boomy, hissy, too long, clipping) removed before listening | Same tests; thresholds are starting values, not tuned on a client film (NOT_RUN) |
 | Creative Studio motion sound (cue effects, sync check) | One engine route through Toolbox instead of three (Studio launcher, separate plugin, local binary) | Launcher tests PASS (python3.12, `tests/earshot/`); Studio routing change is Stage 4, NOT_RUN here |
@@ -157,3 +168,4 @@ The earlier Work plugin remains a separate saved release until explicitly update
 
 - 2026-10-28: added FrameCore wrapper 1.2.0 at upstream `591fa3e`; catalog 1.0.1.
 - 2026-10-29: moved into Toolbox 1.1.0 as a built-in capability; the separate `earshot-audio` plugin and its marketplace object were removed in the same release (owner decisions D-1..D-8). Upstream pin unchanged.
+- 2026-12-22: Toolbox 1.20.0 adds our `sound_map.py`. Upstream pin unchanged.

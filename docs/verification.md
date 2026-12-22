@@ -1,5 +1,23 @@
 # Portable catalog verification
 
+## Toolbox 1.20.0, Earshot sound map — 2026-12-22
+
+Baseline: GitHub `main` at `90f28df`, Claude Code cloud container (Linux, Python 3.12, ffmpeg). Recordings were
+public-domain or openly licensed files kept outside the repository.
+
+- Speech and music per block, 5-fold by source: speech 93% right (96.5% where the map is sure), music 85.5% (93%).
+  Music 18 dB under a voice was found in only about 40% of blocks.
+- 41 recordings the weights were not fitted on: 12 of 12 audiobooks read as voice, 24 of 24 songs contain music. Songs
+  with singing often read as voice over music. The music rules for faults were adjusted after seeing this set, so its
+  "no false noise, hum or rumble in songs" is not an independent result. Five "noise" files have uncertain labels.
+- Faults added on purpose: strong clipping (+8 and +14 dB) 24 of 24, noise 18 of 18, dropouts 23 of 24 with none
+  reported on 16 clean voices, strong echo 6 of 6 (times over 1 s are underestimated). Hum 25 dB under full scale was
+  found in 6 of 6, at -35 dB 4 of 6, at -45 dB 1 of 6.
+- Noise repair on two noisy voices: speech-to-noise distance 13 to 30 dB and 21 to 38 dB, voice level within 0.4 dB.
+  On a third recording with unsteady noise it gained under 2 dB, which is why the advice says to map the repaired file.
+- Hits: 97 to 100% of generated beats within 20 ms. Speed: about 5 to 10 s per minute of audio.
+- NOT_RUN: macOS, listening by a person, a client film, claude.ai, Cowork, Codex and ChatGPT Work.
+
 ## Toolbox 1.18.2, rife-interpolate 1.1.1 Mac run — 2026-11-27
 
 Owner's Mac mini (Apple Silicon, Metal through MoltenVK), through the owner's render queue, launcher `install --yes`

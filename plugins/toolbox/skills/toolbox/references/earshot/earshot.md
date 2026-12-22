@@ -64,6 +64,24 @@ runtime root. Resolve paths from the installed package and status; never copy pa
 
 ## 3. Listening
 
+**Map any recording first (ffmpeg only, no runtime, models or consent step).** `python3 <plugin>/scripts/sound_map.py`:
+
+- `map <file> --out sound-map.json`: what the file holds and what is wrong with it. `kinds` (voice, music, voice over
+  music, noise, silence, each with a time range and a confidence), `loudness`, `noise` under the voice, `events` (hits),
+  `problems` (clipping, hum, noise, rumble, echo, dropouts, one-sided, out of phase) with evidence, severity, confidence,
+  advice and often an ffmpeg filter, and `music` (tempo, beats, bars, sections). FrameCut and FrameMotion accept this file
+  wherever they take a music map. Read `warnings` and `limitations` before quoting anything.
+- `compare <file> --ref <track>`: loudness, dynamics, tone balance and width against a reference, with the changes to try.
+- `cues <film> --cues cues.json` (or `--cues "1.2,3.4"`): the hit nearest each cue and its offset. This is the light-tier
+  sync check.
+- `effect <sound> [--at 3.2] [--next 4.0] [--bed music.wav]`: where its hit is, where to start the file so the hit lands on
+  `--at`, whether its tail fits before `--next`, and whether the bed covers it. It measures timing and level, not whether
+  the sound suits the picture: that is `match` (full tier) and the user's ears.
+
+Report an `uncertain` reading as a guess. A repair is a proposal: apply it to a copy, map the copy, and say what
+changed; never replace the user's file. Singing usually reads as voice over music, and quiet music far under a voice is
+often missed, so ask when that matters. For words spoken, use a transcriber; the map has none.
+
 **Choose an asset.** `rank "<description>" <folder> --top 5` shortlists; `find <file> "<one clean hit>" --top 3`
 returns trims (a `stroke` or `event` starts 5 ms before the attack; never use a trim marked head cut or tail cut);
 `describe <file> --start s --end e` says what the trim sounds like (AudioSet is weak on one-shots under 0.5 s: only
@@ -72,8 +90,8 @@ gate only when the user wants real or produced sound; clean professional synthes
 a b --query "..."` with trims to decide between two; `match <file> "<claim>" --alts ...` to test one claim;
 `compare <file> --refs <folder>` for palette fit.
 
-**Review a mix or a film.** With the light tier only, check sync from measured onsets: `kit.lock.json`, or onsets
-measured in the encoded film's audio against the cue frames, and say `timeline` and `sheet` need the full tier.
+**Review a mix or a film.** With the light tier only, or no runtime at all, check sync with `sound_map.py cues` on the
+encoded film (or `kit.lock.json`), and say `timeline` and `sheet` need the full tier.
 With the full tier: `timeline film.mp4 --cues cues.json`: events, sections, loudness, picture cuts and sync
 per cut and cue (offset_ms = sound minus picture; trust it only above the printed chance level). `sheet film.mp4 -o
 sheet.png --cues cues.json`, then open the PNG: green within a frame, amber within 100 ms, red silent. `critique
