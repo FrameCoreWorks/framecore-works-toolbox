@@ -1,5 +1,10 @@
 # Portable catalog verification
 
+## Toolbox 1.22.1, filelock — 2026-12-22
+
+- Unit, marketplace, package and Earshot tests run on the branch; CI on the pull request.
+- `filelock` 4.7.0 downloads with the recorded hashes. A full engine install was NOT_RUN.
+
 ## Toolbox 1.22.0, pdf-design — 2026-12-22
 
 Baseline: GitHub `main` at `98f64fe`, Claude Code cloud container (Linux, Node 22, Google Chrome).
