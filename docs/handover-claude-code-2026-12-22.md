@@ -16,3 +16,8 @@ Toolbox 1.20.0 adds the Earshot sound map (CHANGELOG, `docs/verification.md`).
 `hallmark` and `sepia` updated. Waiting for the owner: `taste-skill` 2.6.0 (bada7b7), `marketing-skills` 2.14.65
 (52e78c7), `antislop` 4.1.4 (39f240b); reasons in the CHANGELOG. Candidates for new entries were reviewed as data and
 are listed for the owner outside the repository; none is added without a yes.
+
+## Toolbox 1.22.0
+
+`pdf-design` added with a bounded user-agent exception (CLAUDE.md, reject gate). On update, recheck `fonts.mjs` and
+`brand.mjs` first. The three held updates above still wait for the owner.

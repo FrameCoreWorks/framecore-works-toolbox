@@ -1,5 +1,17 @@
 # Portable catalog verification
 
+## Toolbox 1.22.0, pdf-design — 2026-12-22
+
+Baseline: GitHub `main` at `98f64fe`, Claude Code cloud container (Linux, Node 22, Google Chrome).
+
+- Isolated install from this repository: PASS; the skill loaded as `pdf-design:pdf-design`.
+- One headless Opus 5.6 job, account plugins switched off: a fictional Polish client offer, A4, four pages. The PDF has
+  four A4 pages, embedded fonts, correct Polish letters and selectable text; every price, date and quantity matches the
+  brief and no facts were added. All pages were viewed. 17 turns, about 2 minutes.
+- In that job Claude downloaded one Google font without asking, into the plugin cache, and kept its HTML source in a
+  folder next to the working folder.
+- NOT_RUN: `brand.mjs`, 16:9 decks, the six bundled themes as shipped, macOS, claude.ai, Cowork, Codex and ChatGPT Work.
+
 ## Toolbox 1.21.0, entry updates and Opus 5.6 trials — 2026-12-22
 
 Baseline: GitHub `main` at `25dec74`, Claude Code cloud container.

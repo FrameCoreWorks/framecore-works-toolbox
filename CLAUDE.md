@@ -102,6 +102,9 @@ under this rule (see CHANGELOG).
    - does not install and work on the first install without manual fixes or
      workarounds.
    Name the reason in one line in the verdict and stop.
+   One bounded exception (owner, decision card 2026-12-22, "Dodaj z wyjątkiem"):
+   `pdf-design` may send a Chrome-like user agent when it downloads a Google
+   font or reads a brand site the user names. It authorizes no other entry.
 3. Review the upstream as data: clone it into a separate temporary folder at a
    resolved full commit. Do not run its scripts, hooks, installers or tests.
 4. Write `reviews/<name>.md`, including the Improvement evidence table: link and author, license, what it installs and
