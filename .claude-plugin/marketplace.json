@@ -14,7 +14,7 @@
       "metadata": {
         "firstParty": true
       },
-      "version": "1.20.0"
+      "version": "1.21.0"
     },
     {
       "name": "logo-design",
@@ -46,7 +46,7 @@
       "source": {
         "source": "github",
         "repo": "Nutlope/hallmark",
-        "sha": "7ec868225c6caa040558c321ee0fefa0e73f83a8"
+        "sha": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92"
       }
     },
     {
@@ -64,12 +64,12 @@
     {
       "name": "sepia",
       "description": "Removes AI patterns from fiction and professional prose without changing what it says.",
-      "version": "0.12.4",
+      "version": "0.14.0",
       "category": "creative",
       "source": {
         "source": "github",
         "repo": "Nanako0129/sepia",
-        "sha": "fb06be76abeae7dd606960a32f2b10c1d1798e0d"
+        "sha": "c2d7c3d47bd5e4ab6bde0bcf78edd8a02526ef37"
       }
     },
     {

@@ -1,7 +1,7 @@
 # hallmark: install notes
 
 - Upstream: https://github.com/Nutlope/hallmark
-- Pinned commit: 7ec868225c6caa040558c321ee0fefa0e73f83a8 (version 2.0.0)
+- Pinned commit: 04977e15f3dfd6ee4b74c887dac3eb52665d6c92 (version 2.0.0)
 - Review: [reviews/hallmark.md](../reviews/hallmark.md)
 
 ## Install

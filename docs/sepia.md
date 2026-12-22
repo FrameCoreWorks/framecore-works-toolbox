@@ -1,7 +1,7 @@
 # sepia: install notes
 
 - Upstream: https://github.com/Nanako0129/sepia
-- Pinned commit: fb06be76abeae7dd606960a32f2b10c1d1798e0d (version 0.12.4)
+- Pinned commit: c2d7c3d47bd5e4ab6bde0bcf78edd8a02526ef37 (version 0.14.0)
 - Review: [reviews/sepia.md](../reviews/sepia.md)
 
 ## Install
