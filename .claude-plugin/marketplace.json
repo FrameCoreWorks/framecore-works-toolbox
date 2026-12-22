@@ -1,6 +1,6 @@
 {
   "name": "framecore-works-toolbox",
-  "description": "FrameCore Works toolbox: reviewed third-party plugins pinned to upstream commits, with a portable catalog for Claude, ChatGPT Work and Codex.",
+  "description": "FrameCore Works toolbox: reviewed third-party plugins pinned to upstream commits, with a portable catalog for Claude, Codex and ChatGPT.",
   "owner": {
     "name": "FrameCore Works",
     "url": "https://github.com/FrameCoreWorks"
