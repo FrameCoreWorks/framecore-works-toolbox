@@ -202,6 +202,11 @@ read that file before any Earshot step. Discovery for other plugins is
   and `licence`, raise `revision` by one and set `updated`; change nothing
   else, and never a field named in `locked`. The user's newest words win. No
   passport changes nothing; a plain measurement does not need one.
+- One agent is the default. When another agent's written brief names you as a
+  role of its team (usually the mixing engineer), do only that job: write only
+  to the files it names, read the passport but do not change it (return the
+  lines for `assets` instead), never start helpers yourself, and say what you
+  could not check.
 - First run `status --json` with the launcher named in the instructions.
   Setup, model downloads, model reuse from another root and adding source
   are plans until the user agrees; then add `--yes`. Return a needed setup as

@@ -1,5 +1,12 @@
 # Changes
 
+## Toolbox 1.25.0 — 2026-12-23
+
+Trigger: owner decision 2026-12-23: the plugins should also work as a production team with several agents, only on the user's explicit wish.
+
+- Earshot knows how to work as one role of a team (mixing engineer) when another agent's brief asks for it. One agent stays the default, and Toolbox never starts helpers. The team itself is run by Creative Studio.
+- No entry added, updated or removed; no change to the engine. Checks: `docs/verification.md`.
+
 ## Toolbox 1.24.0 — 2026-12-23
 
 Trigger: owner decision 2026-12-23 ("Tak, zrób paszport projektu"): the plugins should share one project file, so that the user explains the project once.
