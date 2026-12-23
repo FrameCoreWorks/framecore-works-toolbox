@@ -194,6 +194,14 @@ read that file before any Earshot step. Discovery for other plugins is
   sound-effect pack (boomy, hissy, too long), map a recording (speech, music,
   noise, hits, faults and their repair), compare it with a reference track, or gate a master's loudness before delivery, or a
   `framecore-task-request/1` with `provider.capability: "earshot"`.
+- For a creative sound task look first for `framecore-passport.json` in the
+  project's folder and up to four folders above it. Take `sound.direction`,
+  `sound.leaves_free` (what the sound must leave free) and `sound.music` as
+  decided and do not ask for them again. Append each sound file the project
+  keeps to `assets` with `path` (relative to the passport), `role`, `source`
+  and `licence`, raise `revision` by one and set `updated`; change nothing
+  else, and never a field named in `locked`. The user's newest words win. No
+  passport changes nothing; a plain measurement does not need one.
 - First run `status --json` with the launcher named in the instructions.
   Setup, model downloads, model reuse from another root and adding source
   are plans until the user agrees; then add `--yes`. Return a needed setup as

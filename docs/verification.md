@@ -1,5 +1,14 @@
 # Portable catalog verification
 
+## Toolbox 1.24.0, project passport — 2026-12-23
+
+- Unit, marketplace, package and Earshot tests and `claude plugin validate`: PASS.
+- One headless Opus 5.6 run in a sample project with a passport: the plan for a title sound used the direction "close and
+  dry" and kept the first line of every verse free. No sound was made.
+- NOT_RUN: claude.ai, Cowork, Codex and ChatGPT.
+- Two headless runs of 1.23.0 with Opus 5.6: `toolbox` gave the right list; a question about `pdf-design` looked for
+  its notes in `references/entries.md`, but the run's permissions blocked the read of a local folder, and it said so.
+
 ## Toolbox 1.23.0, shorter index and new README — 2026-12-23
 
 Baseline: GitHub `main` at `b92fb81`, Claude Code cloud container.
