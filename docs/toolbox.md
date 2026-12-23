@@ -1,15 +1,16 @@
 # toolbox: install notes
 
-First-party plugin written in this repo (`plugins/toolbox/`). No upstream, no
-hooks, no scripts, no network. One skill, `toolbox`, that lists the plugins in
-this marketplace.
+First-party plugin written in this repo (`plugins/toolbox/`). One skill,
+`toolbox`, that lists the plugins in this marketplace and runs the built-in
+Earshot. No hooks and no MCP servers. Its only scripts are Earshot's; they
+write or download nothing before the user's yes.
 
 ## Install
 
 See the [three-host installation overview](../INSTALL.md). The same package at
 `plugins/toolbox/` carries all three manifests. Claude plugin id:
 `toolbox@framecore-works-toolbox`; portable/Codex name: `toolbox`.
-ChatGPT Work uses a single-plugin ZIP through Plugin Creator. Codex can use its
+ChatGPT uses a single-plugin ZIP through Plugin Creator. Codex can use its
 observed plugin route or the complete-bundle native entry helper.
 
 The catalog is portable; each listed third-party tool needs separate host
@@ -44,7 +45,7 @@ explicitly with `/toolbox:toolbox`.
 
 ## Maintenance
 
-Current inventory: 17 listed items: 16 marketplace tools and Earshot (built in), plus this index; 17 marketplace entries; no app notes (`plugins/toolbox/apps.json` is empty since 1.4.0). The owner's
+The list of entries is the marketplace manifest; no count is written here. The owner's
 admission rule accepts only tools, assets and repositories with a fully demonstrated
 improvement to FrameCore repositories. New admissions and future updates document
 the affected repository/task, concrete benefit and verification using the
@@ -52,9 +53,10 @@ the affected repository/task, concrete benefit and verification using the
 
 Every entry added to or removed from `.claude-plugin/marketplace.json` must be
 added to or removed from the catalog table in
-`plugins/toolbox/skills/toolbox/SKILL.md` in the same commit.
+`plugins/toolbox/skills/toolbox/SKILL.md` and get or lose its section in
+`references/entries.md` next to it, in the same commit.
 Built-in capabilities from `plugins/toolbox/capabilities.json` and app notes from `plugins/toolbox/apps.json` are listed there too. An app note is a desktop app, a skill archive or a plugin with a top-level `bin/` (claude.ai and Cowork skip those on marketplace sync): it has a review (`Kind: app`, `Pin:` a full commit or `sha256:` of the archive) and docs with manual install steps, and is never a marketplace entry.
-`scripts/check_marketplace.py` fails when they differ. The current catalog version is `1.22.1` (portable releases started at `1.0.0`). Keep the version and identity
+`scripts/check_marketplace.py` fails when they differ. The current catalog version is `1.23.0` (portable releases started at `1.0.0`). Keep the version and identity
 synchronized across the three plugin manifests and its marketplace entry. After
 a package change, rebuild its ZIP and update the existing installation using
 the selected host guide. In Claude use Check for updates or

@@ -1,7 +1,7 @@
 # One source, three installation routes
 
 Owner request, 2026-10-28: Toolbox must follow Creative Studio's installability
-pattern across Claude, ChatGPT Work and Codex. This extends the catalog's host
+pattern across Claude, Codex and ChatGPT. This extends the catalog's host
 support while preserving the existing Claude marketplace and reviewed pins.
 
 | Location | Responsibility |
@@ -27,7 +27,7 @@ hooks, runtimes or servers.
 
 ## Independent adapters and Studio
 
-Local adapters such as Earshot belong in their own `plugins/<name>/`
+Local adapters (`pinterest-references`, `rife-interpolate`) live in their own `plugins/<name>/`
 directory with all three manifests, their own instructions and a reviewed,
 pinned upstream. They can be distributed separately from the same repository.
 Keep upstream source outside this repository, as required by its existing rules;
@@ -45,10 +45,7 @@ source resources and locked setup. Results to a caller use the shared
 `framecore-task-result/1` contract (`plugins/toolbox/contracts/`).
 See [its installation notes](earshot-audio.md) and [review](../reviews/earshot-audio.md).
 
-## Open Assets
+## Companion repositories
 
-The independent [Open Assets repository](https://github.com/FrameCoreWorks/framecore-open-assets)
-already has this manifest pattern under `plugins/framecore-open-assets/` and
-its own root Claude marketplace. Its three manifests were checked against the
-saved ChatGPT Work 0.2.1 package on 2026-10-28. No duplicate manifest or plugin
-is needed. Sharing an installation pattern does not create a dependency on it.
+Open Assets, FrameMotion and FrameCut keep the same three-manifest pattern in their own repositories. Creative
+Studio's marketplace lists all of them; sharing the pattern creates no dependency between them.

@@ -1,33 +1,19 @@
 # FrameCore Works Toolbox
 
-FrameCore Works tool catalog for **Claude, Codex and ChatGPT**, maintained
-in a public GitHub repository. The repository remains a Claude marketplace;
-its `toolbox` catalog is also an independently installable portable plugin.
+A checked list of extra tools for **Claude, Codex and ChatGPT**, maintained by FrameCore Works. Type `toolbox` and you get a numbered list of plugins for design, writing, video, marketing and code; you say which numbers you want, and the assistant adds them. Every tool works without an account and without a required API key.
 
-**Catalog plugin version: 1.22.1.** One source directory, `plugins/toolbox/`,
-contains the portable manifest, Codex and Claude compatibility manifests, and
-shared host-aware instructions. [Choose an installation route](INSTALL.md).
+**Current plugin version: 1.23.0.** Toolbox works on its own. It is also a companion of [FrameCore Works Creative Studio](https://github.com/FrameCoreWorks/framecore-works-creative-studio), which installs it and hands it sound work through the shared `framecore-task-result/1` contract.
 
-**Quick start.** After installing, type `toolbox` in the chat: you get the
-numbered catalog, and you pick only the tools you want. Earshot (audio
-loudness, sound effects, sync) is built in, so it needs no separate install;
-ask for it by name, for example "check the loudness of this file with Earshot".
+**Install:** paste this repository's link into your assistant and ask it to install Toolbox; see [Install](#install) for each host.
 
-Every third-party entry is pinned to a full upstream commit and has a review in
-`reviews/` and notes in `docs/`. This repo holds no upstream code (the MIT reel style packs built in from 1.14.0 moved to FrameMotion with Toolbox 1.17.0). Adapted entries
-can have a thin wrapper in `plugins/<name>/` pointing to the reviewed upstream.
-Installing the catalog does not install these entries; their existing host
-compatibility notes describe Claude and must be verified separately elsewhere.
+## What is inside
 
-## Plugins
+- **Earshot, built in.** It measures how loud a film or a track is, finds clipping, hum and noise, helps to choose a sound effect, and checks that sounds land on the right frame. Ask for example: "check the loudness of this file with Earshot". The first use installs its engine, after your yes.
+- **A catalogue of checked plugins.** Each one was read before it was listed, is fixed to one exact version and has its own review. Installing Toolbox shows you the list; it installs none of them until you pick.
 
-The current marketplace contains **13 tools plus the toolbox index: 14 entries**. The index also lists the built-in Earshot capability. Since 1.17.0 every motion graphics entry and the reel style packs live in [FrameMotion](https://github.com/FrameCoreWorks/framemotion), which bundles them in full; Toolbox lists no motion tools. Since 1.4.0 Toolbox lists only tools that install without accounts, API keys or separate desktop apps, so there are no app notes (`plugins/toolbox/apps.json` is empty). Since 1.2.0 Toolbox is the single place for the tools Creative Studio recommends.
+Motion graphics tools live in [FrameMotion](https://github.com/FrameCoreWorks/framemotion), and free photos, music and sounds come from [FrameCore Open Assets](https://github.com/FrameCoreWorks/framecore-open-assets).
 
-**What an entry can reach.** Most entries are instructions plus local scripts. Read the review before installing these: `antislop`, `rea` and `pinterest-references` start a pinned local MCP server (`pinterest-references` opens Google Chrome without a window to search pinterest.com); `taste-skill` checks its pages in a local browser (`taste-skill` also runs its finish gate as a Stop hook while the skill is loaded); `nateherk-design` can call kie.ai for images, only when you give it your own key; `pdf-design` prints through your local Chrome and, when it adds a Google font or reads a brand site, sends a browser-like user agent; `rife-interpolate` downloads its pinned program (about 830 MB, once) only after your yes. The "Chat / Cowork / Claude Code" column shows the same per host. Installing the catalog installs none of them; each one is installed separately and only when you choose it.
-
-Type `toolbox` in the host where the catalog is installed to see this list, grouped by category. The index
-itself: `toolbox` (first-party, this repo, skill everywhere,
-[docs](docs/toolbox.md); no hooks or MCP servers; carries the built-in Earshot launcher, which writes or downloads nothing without the user's --yes).
+## The catalogue
 
 ### Creative
 
@@ -44,10 +30,6 @@ itself: `toolbox` (first-party, this repo, skill everywhere,
 | pdf-design | [Georgi45/pdf-design](https://github.com/Georgi45/pdf-design) | `a4d5444` (1.2.0) | Client-ready PDFs designed page by page: offers, reports, one-pagers and 16:9 decks, with a check of every page. | skill / skill + scripts / skill + scripts | [docs](docs/pdf-design.md) | [review](reviews/pdf-design.md) |
 | rife-interpolate | [TNTwise/rife-ncnn-vulkan](https://github.com/TNTwise/rife-ncnn-vulkan) | `5eea93c` (20250112; our wrapper `plugins/rife-interpolate` 1.1.1) | Smoother video (24/30 to 60 fps), slow motion and filled-in low-frame-rate renders with RIFE on your graphics card. Downloads the pinned program once after your yes. | skill (no run) / Unknown / skill + script | [docs](docs/rife-interpolate.md) | [review](reviews/rife-interpolate.md) |
 
-### App notes (not plugins)
-
-None. Toolbox 1.4.0 removed the four app notes (owner decision 2026-10-31: no separate desktop apps or manual installs); their reviews stay in `reviews/` with Status: removed.
-
 ### Dev tools
 
 | Name | Upstream | Commit (version) | What it is for | Chat / Cowork / Claude Code | Notes | Review |
@@ -62,51 +44,49 @@ None. Toolbox 1.4.0 removed the four app notes (owner decision 2026-10-31: no se
 | ---- | -------- | ---------------- | -------------- | --------------------------- | ----- | ------ |
 | marketing-skills | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | `e85f3cb` (2.13.0) | 52 marketing skills: CRO, copywriting, SEO, email, analytics and launch. | skills / skills / skills | [docs](docs/marketing-skills.md) | [review](reviews/marketing-skills.md) |
 
+**Good to know before you add one.** Most entries are instructions with local scripts. These reach further:
+
+- `antislop`, `rea` and `pinterest-references` start a local helper program (an MCP server); `pinterest-references` opens Google Chrome in the background to search Pinterest.
+- `taste-skill` checks its pages in a local browser and runs a finishing check while it is in use.
+- `pdf-design` prints through your Chrome and looks like a normal browser when it downloads a Google font or reads a brand's site.
+- `rife-interpolate` downloads its program (about 830 MB, once) after your yes.
+- `nateherk-design` and `hallmark` can order pictures from a paid service, only when you give them your own key.
+
 ## Install
 
-| Host | Guide | Route |
-| --- | --- | --- |
-| Claude apps / Claude Code | [Claude installation](docs/install.md) | Marketplace and selected plugins |
-| ChatGPT Work | [ChatGPT installation](CHATGPT_INSTALL.md) | Portable single-plugin ZIP through Plugin Creator |
-| Codex | [Codex installation](CODEX_INSTALL.md) | Local plugin or native entry with the complete bundle |
+Paste this into your assistant:
 
-ChatGPT Work needs OpenAI's **Plugin Creator** installed first (side menu > Plugins > search "Plugin Creator" > the one by OpenAI > Install); see [Before you start](CHATGPT_INSTALL.md#before-you-start-install-plugin-creator-one-time).
+```text
+Install FrameCore Works Toolbox for me from
+https://github.com/FrameCoreWorks/framecore-works-toolbox
+Read its installation guide for this app first, then explain each step in plain words.
+```
 
-Host activation and runtime compatibility are recorded separately in
-[verification](docs/verification.md). The shared layout and independence rules
-are in [architecture](docs/architecture.md).
+| Where you work | Guide |
+| --- | --- |
+| Claude Code and the Claude apps | [Claude installation](docs/install.md) |
+| Codex | [Codex installation](CODEX_INSTALL.md) |
+| ChatGPT | [ChatGPT installation](CHATGPT_INSTALL.md); it needs OpenAI's Plugin Creator first ([one-time step](CHATGPT_INSTALL.md#before-you-start-install-plugin-creator-one-time)) |
 
-Existing Claude routes. With Creative Studio, Toolbox is already installed
-from Studio's marketplace (`toolbox@framecore-works`); add this marketplace
-only for catalog entries and never install `toolbox` from it a second time.
-The routes below are for Toolbox alone or for catalog entries:
+**With Creative Studio in Claude, Toolbox is already installed** (`toolbox@framecore-works`). Add this repository's marketplace only to pick tools from the catalogue, and do not install `toolbox` from it a second time.
 
-- Claude apps: Customize > Plugins > Add > Add marketplace >
-  `FrameCoreWorks/framecore-works-toolbox`, then Add each plugin.
-- Claude Code CLI:
+In the Claude apps: **Customize > Plugins > Add > Add marketplace**, enter `FrameCoreWorks/framecore-works-toolbox`, then add the plugins you want. In a terminal:
 
 ```bash
 claude plugin marketplace add FrameCoreWorks/framecore-works-toolbox
 claude plugin install <name>@framecore-works-toolbox
 ```
 
-## Maintaining
+## How a tool gets on the list
 
-Rules for adding, updating and removing entries are in [CLAUDE.md](CLAUDE.md).
-Only tools, assets and repositories with a fully demonstrated, concrete improvement
-to FrameCore repositories qualify for new admission or a future entry update.
-Record the affected repository/task, benefit and verification in the review;
-general usefulness or an unverified promise is insufficient.
-Before every commit:
+Its source is read at one exact commit: licence, what it installs and writes, what it sends out, what it changes. Tools that send data by default, need an account, install unpinned code or act without asking are refused. The result is in [reviews](reviews/), including tools that were later removed. This repository holds no code of the listed tools.
 
-```bash
-python3 -m unittest discover -s tests
-python3 scripts/check_marketplace.py
-python3 scripts/package_plugins.py --check
-python3 scripts/package_plugins.py --output-dir ../toolbox-dist
-claude plugin validate .
-```
+## Start here
+
+- [The skill](plugins/toolbox/skills/toolbox/SKILL.md) and [Earshot's instructions](plugins/toolbox/skills/toolbox/references/earshot/earshot.md)
+- [Changelog](CHANGELOG.md), [what was tested where](docs/verification.md) and [architecture](docs/architecture.md)
+- [Development rules](CLAUDE.md), [contributing](CONTRIBUTING.md) and the latest [handover](docs/handover-claude-code-2026-12-23.md)
 
 ## Licence
 
-FrameCore Works' own files in this repository (the catalog, reviews, docs, the index plugin, wrapper plugins and the Earshot launcher) are licensed under [Apache-2.0](LICENSE). Every catalog entry keeps its upstream licence, shown in its review and docs; the Earshot engine is MIT (Leon Lin) and is installed separately, never copied here.
+FrameCore Works' own files are [Apache-2.0](LICENSE). Every listed tool keeps its own licence, shown in its review; the Earshot engine is MIT (Leon Lin) and is installed separately, never copied here.

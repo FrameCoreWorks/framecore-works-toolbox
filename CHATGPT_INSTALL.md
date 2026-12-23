@@ -1,8 +1,8 @@
-# Install Toolbox in ChatGPT Work
+# Install Toolbox in ChatGPT
 
 ## Before you start: install Plugin Creator (one time)
 
-ChatGPT Work saves plugins only through OpenAI's own **Plugin Creator** plugin, which a new user often does not have yet:
+ChatGPT saves plugins only through OpenAI's own **Plugin Creator** plugin, which a new user often does not have yet:
 
 1. Open ChatGPT, open the side menu and tap **Plugins** (Polish: Wtyczki).
 2. Tap **Search plugins** (Wyszukaj wtyczki) and type `Plugin Creator`.
@@ -42,7 +42,7 @@ Codex needs no installation: Plugin Creator is built in there as `$plugin-creato
 
 Ask for "toolbox" or select FrameCore Works Toolbox. The catalog identifies
 tools and installation requirements; it does not install all tools it lists.
-For third-party entries without a reviewed portable package, ChatGPT Work
+For third-party entries without a reviewed portable package, ChatGPT
 compatibility remains Unknown. Local engines need code execution, dependencies
 and permitted network access separately from plugin registration.
 
@@ -58,7 +58,7 @@ installed tools or their data.
 ## Update without a ZIP (owner decision 2026-10-29)
 
 Installation and updates run on their own: never download a release ZIP, never ask the owner to attach or upload a
-file. What ChatGPT Work's tools allow (attempts of 2026-10-30): Plugin Creator's `create_plugin` and `update_plugin`
+file. What ChatGPT's tools allow (attempts of 2026-10-30): Plugin Creator's `create_plugin` and `update_plugin`
 take only `archive`, an absolute path to a ZIP in code execution (a data URL is refused with `INVALID_ARGUMENT`);
 code execution has no network (github.com does not resolve); the GitHub connector returns file text to the model
 but writes no file into code execution. So the model itself writes each file's text into code execution, checks

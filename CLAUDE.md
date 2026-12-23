@@ -229,7 +229,8 @@ Earshot capability above).
 - `toolbox`: the index. Its skill
   `plugins/toolbox/skills/toolbox/SKILL.md` holds the catalog, one table per
   category (one row per other entry, name in backticks in the first column,
-  one-sentence purpose) and short "Use" and "Watch out" notes. Every entry added, updated or removed changes this file
+  one-sentence purpose); `references/entries.md` next to it holds one section per entry with short "Use" and "Watch out"
+  notes, so the plain list stays short. Every entry added, updated or removed changes both files
   in the same commit; `scripts/check_marketplace.py` fails when the table and
   the manifest plus built-in capabilities differ.
 
