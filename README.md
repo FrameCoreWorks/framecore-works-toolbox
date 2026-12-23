@@ -2,7 +2,7 @@
 
 A checked list of extra tools for **Claude, Codex and ChatGPT**, maintained by FrameCore Works. Type `toolbox` and you get a numbered list of plugins for design, writing, video, marketing and code; you say which numbers you want, and the assistant adds them. Every tool works without an account and without a required API key.
 
-**Current plugin version: 1.25.0.** Toolbox works on its own. It is also a companion of [FrameCore Works Creative Studio](https://github.com/FrameCoreWorks/framecore-works-creative-studio), which installs it and hands it sound work through the shared `framecore-task-result/1` contract.
+**Current plugin version: 1.25.1.** Toolbox works on its own. It is also a companion of [FrameCore Works Creative Studio](https://github.com/FrameCoreWorks/framecore-works-creative-studio), which hands it sound work through the shared `framecore-task-result/1` contract.
 
 **Install:** paste this repository's link into your assistant and ask it to install Toolbox; see [Install](#install) for each host.
 
@@ -68,7 +68,7 @@ Read its installation guide for this app first, then explain each step in plain 
 | Codex | [Codex installation](CODEX_INSTALL.md) |
 | ChatGPT | [ChatGPT installation](CHATGPT_INSTALL.md); it needs OpenAI's Plugin Creator first ([one-time step](CHATGPT_INSTALL.md#before-you-start-install-plugin-creator-one-time)) |
 
-**With Creative Studio in Claude, Toolbox is already installed** (`toolbox@framecore-works`). Add this repository's marketplace only to pick tools from the catalogue, and do not install `toolbox` from it a second time.
+**Do you use Creative Studio?** Then take Toolbox from Studio's marketplace: Claude Code installs it together with Studio (`toolbox@framecore-works`), and in the Claude apps you turn it on there. Add this repository's marketplace only to pick tools from the catalogue, and do not install `toolbox` from it a second time.
 
 In the Claude apps: **Customize > Plugins > Add > Add marketplace**, enter `FrameCoreWorks/framecore-works-toolbox`, then add the plugins you want. In a terminal:
 

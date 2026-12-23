@@ -1,9 +1,9 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "toolbox",
-  "version": "1.25.0",
+  "version": "1.25.1",
   "license": "Apache-2.0",
-  "description": "Browse reviewed FrameCore Works tools by task, check their installation route, and run the built-in Earshot audio capability.",
+  "description": "Reviewed extra tools for design, writing, video, marketing and code, picked from a numbered list, with the built-in Earshot sound engine. Works standalone or as Creative Studio's tools companion.",
   "author": {
     "name": "FrameCore Works",
     "url": "https://github.com/FrameCoreWorks"
