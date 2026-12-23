@@ -141,6 +141,14 @@ onsets per second is rejected, also when nothing passes; then layer a passing lo
 or say the bank has no fit and offer `forge` or recorded sound (section 5). Report for each pick its readings (z, onsets per second, bands) and the candidates rejected and why; the user's
 ears decide taste.
 
+**An effect made in code for this film** (a caller's rain, pour, glass, switch or engine): render it alone, about 3 to 6 s,
+with a little room on it, and ask what it resembles before asking whether it is good. Full tier: `describe <file>` first,
+with no hint, then `match <file> "<what it should be>" --alts <what describe said> "a drum hit" "a synthesizer sound"`. When
+an alternative wins, the sound changes, never the question. Typical causes: a ringing pitch in a thing that should clatter
+reads as a bell or cowbell, one regular spacing reads as a machine, and too much deep noise reads as wind or traffic.
+Footsteps and other body sounds made in code usually fail this test: take a recording. A pass is a resemblance, not
+beauty: a person still has to hear it.
+
 **Screen effects and gate a master (ffmpeg only, no runtime or models).** `python3 <plugin>/scripts/audio_gate.py
 screen <folder or files> [--bed music.wav] [--over-bed 4] [--json]` rejects boomy (over 65% of power under 150 Hz),
 hissy (over 35% over 8 kHz), too long (a whoosh, swish or riser over 1.2 s of sound, any other one-shot over 2.5 s;
