@@ -2,7 +2,7 @@
 
 A checked list of extra tools for **Claude, Codex and ChatGPT**, maintained by FrameCore Works. Type `toolbox` and you get a numbered list of plugins for design, writing, video, marketing and code; you say which numbers you want, and the assistant adds them. Every tool works without an account and without a required API key.
 
-**Current plugin version: 1.24.0.** Toolbox works on its own. It is also a companion of [FrameCore Works Creative Studio](https://github.com/FrameCoreWorks/framecore-works-creative-studio), which installs it and hands it sound work through the shared `framecore-task-result/1` contract.
+**Current plugin version: 1.25.0.** Toolbox works on its own. It is also a companion of [FrameCore Works Creative Studio](https://github.com/FrameCoreWorks/framecore-works-creative-studio), which installs it and hands it sound work through the shared `framecore-task-result/1` contract.
 
 **Install:** paste this repository's link into your assistant and ask it to install Toolbox; see [Install](#install) for each host.
 

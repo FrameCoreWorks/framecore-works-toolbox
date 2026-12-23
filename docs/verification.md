@@ -1,5 +1,10 @@
 # Portable catalog verification
 
+## Toolbox 1.25.0, one role of a team — 2026-12-23
+
+- Unit, marketplace, package and Earshot tests and `claude plugin validate`: PASS.
+- NOT_RUN: a real team run, claude.ai, Cowork, Codex and ChatGPT.
+
 ## Toolbox 1.24.0, project passport — 2026-12-23
 
 - Unit, marketplace, package and Earshot tests and `claude plugin validate`: PASS.
