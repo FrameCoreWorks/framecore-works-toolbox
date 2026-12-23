@@ -1,5 +1,13 @@
 # Changes
 
+## Toolbox 1.25.2 — 2026-12-23
+
+Trigger: owner request 2026-12-23 (better sound effects and music in all plugins). Effects made in code for one film had no honest check: a switch rang like a cowbell and nothing said so.
+
+- Earshot's reference says how to test such an effect: what it resembles without a hint first, then against that answer; the sound changes, never the question; typical causes; what still needs a recording.
+- Evidence: the steps come from about 30 effects made in FrameMotion and read by the local models in a Claude cloud sandbox. Listening by a person: `NOT_RUN`.
+- No entry added, updated or removed; no change to the engine.
+
 ## Toolbox 1.25.1 — 2026-12-23
 
 Trigger: a fresh-eyes check of all five plugins (owner request 2026-12-23).
