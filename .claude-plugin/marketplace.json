@@ -8,13 +8,13 @@
   "plugins": [
     {
       "name": "toolbox",
-      "description": "Browse reviewed FrameCore Works tools by task, check their installation route, and run the built-in Earshot audio capability.",
+      "description": "Reviewed extra tools for design, writing, video, marketing and code, picked from a numbered list, with the built-in Earshot sound engine. Works standalone or as Creative Studio's tools companion.",
       "category": "productivity",
       "source": "./plugins/toolbox",
       "metadata": {
         "firstParty": true
       },
-      "version": "1.25.0"
+      "version": "1.25.1"
     },
     {
       "name": "logo-design",

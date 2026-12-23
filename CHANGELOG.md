@@ -1,5 +1,14 @@
 # Changes
 
+## Toolbox 1.25.1 — 2026-12-23
+
+Trigger: a fresh-eyes check of all five plugins (owner request 2026-12-23).
+
+- The plugin description says in plain words what Toolbox is and ends like the other companions': "Works standalone or as Creative Studio's tools companion."
+- Fix: the README said Toolbox is already installed next to Creative Studio "in Claude". That is true in Claude Code; in the Claude apps each plugin is turned on by hand.
+- Fix: the pull request template linked to a file that is not there.
+- No entry added, updated or removed; no change to the skill or the engine.
+
 ## Toolbox 1.25.0 — 2026-12-23
 
 Trigger: owner decision 2026-12-23: the plugins should also work as a production team with several agents, only on the user's explicit wish.
