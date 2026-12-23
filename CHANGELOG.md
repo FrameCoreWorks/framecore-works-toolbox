@@ -1,5 +1,12 @@
 # Changes
 
+## Toolbox 1.24.0 — 2026-12-23
+
+Trigger: owner decision 2026-12-23 ("Tak, zrób paszport projektu"): the plugins should share one project file, so that the user explains the project once.
+
+- Earshot reads the sound direction from `framecore-passport.json` (contract `framecore-passport/1`, owned by Creative Studio) when the project has one, and adds each kept sound with its source and licence. Without the file nothing changes.
+- No entry added, updated or removed; no change to the engine. Checks: `docs/verification.md`.
+
 ## Toolbox 1.23.0 — 2026-12-23
 
 Trigger: owner request 2026-12-23 to make the descriptions and READMEs of all plugins clear and consistent with Creative Studio.
