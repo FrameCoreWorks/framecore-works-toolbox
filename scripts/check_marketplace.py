@@ -25,6 +25,7 @@ Checks:
   not plugins) are not marketplace entries, have a category, a pin (full
   commit SHA or sha256:<hex>), reviews/<name>.md (Status: active, Kind: app,
   Pin: <same pin>) and docs/<name>.md naming the pin, and are listed in the index;
+- references/entries.md of the index has one section per listed entry;
 - every SKILL.md under plugins/ has a description of at most 1024 characters
   without angle brackets (claude.ai cuts or strips anything else on sync);
 - no ZIP files are kept in the repo.
@@ -254,6 +255,20 @@ def check_index(root, entries, errors):
         errors.append(f"'{INDEX}': SKILL.md lists '{name}', which is not in the marketplace, a built-in capability or an app note")
 
 
+def check_entry_notes(root, entries, errors):
+    """references/entries.md, when present, has exactly one "## <name>" section per listed entry."""
+    notes = root / "plugins" / INDEX / "skills" / INDEX / "references" / "entries.md"
+    if not notes.is_file():
+        return
+    sections = re.findall(r"^## (\S+)\s*$", notes.read_text(encoding="utf-8"), re.MULTILINE)
+    for name in sorted(entries.keys() - set(sections)):
+        errors.append(f"'{INDEX}': entries.md has no section for '{name}'")
+    for name in sorted(set(sections) - entries.keys()):
+        errors.append(f"'{INDEX}': entries.md has a section for '{name}', which is not listed")
+    for name in sorted({n for n in sections if sections.count(n) > 1}):
+        errors.append(f"'{INDEX}': entries.md has more than one section for '{name}'")
+
+
 def skill_description(text):
     """The frontmatter description of a SKILL.md, folded the way YAML folds '>' blocks."""
     lines = text.split("\n")
@@ -370,6 +385,7 @@ def check(root):
         builtins = check_builtins(root, listed, errors)
         apps = check_apps(root, {**listed, **builtins}, errors)
         check_index(root, {**apps, **builtins, **listed}, errors)
+        check_entry_notes(root, {**apps, **builtins, **listed}, errors)
 
     check_readme(root, entries, errors)
     check_skill_descriptions(root, errors)

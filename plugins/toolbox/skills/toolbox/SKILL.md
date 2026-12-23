@@ -1,8 +1,8 @@
 ---
 name: toolbox
 description: >
-  Lists the plugins in the FrameCore Works toolbox across Claude, ChatGPT Work
-  and Codex, from FrameCoreWorks/framecore-works-toolbox, grouped by category
+  Lists the plugins in the FrameCore Works toolbox across Claude, Codex
+  and ChatGPT, from FrameCoreWorks/framecore-works-toolbox, grouped by category
   (Creative, Dev tools, Marketing & growth) with a one-line description of
   each. Use when the user types "toolbox", "/toolbox", "show toolbox", "co jest
   w toolboxie", "lista toolbox", or asks which extra plugins or skills the
@@ -71,7 +71,7 @@ Here is the list. Choose the numbers you want to add:
    sentence, no requirements list, no "Works in" text. Keep plugin names as
    they are. Add "(built into Toolbox)" after Earshot and "(overlaps with
    Studio's ...)" only where the menu text already names an overlap.
-4. In ChatGPT Work, add "(Claude only)" only after an entry with no skill
+4. In ChatGPT, add "(Claude only)" only after an entry with no skill
    folders to install (see [Work entries](references/installation.md#chatgpt-work-an-entry-as-a-private-plugin));
    in Codex, after every third-party entry without a reviewed route for
    Codex (see "Host compatibility" below); keep it in the list so the user
@@ -97,7 +97,7 @@ Pick the line for the host you are in; never promise more than it keeps.
 - Claude Code in the cloud (claude.ai/code, the phone): an install made in
   the session lasts only for that session; to keep an entry, turn it on in
   Customize > Plugins on the account. Programs last only for the session.
-- ChatGPT Work: Toolbox and Earshot stay saved as a plugin; programs and
+- ChatGPT: Toolbox and Earshot stay saved as a plugin; programs and
   Earshot's engine last only for this conversation (downloads need public
   internet access for Work turned on). A picked entry is saved as its own
   private plugin and stays; its programs last only for the conversation.
@@ -105,7 +105,8 @@ Pick the line for the host you are in; never promise more than it keeps.
 If the user asks for one category or group only ("toolbox creative"), show
 just that, numbered the same way. Answer in the user's language. If the user
 asks about one entry, give its full "What it is for", "How it helps Studio",
-"Works in", "Use" and "Watch out" notes and its review link.
+"Works in", and from [its notes](references/entries.md) "Use", "Watch out"
+and the review link.
 
 ## After the user picks numbers
 
@@ -126,7 +127,7 @@ in order, say in one plain sentence what will be added and where, then follow
   through Customize > Plugins (add the marketplace once, then each entry).
 - App notes and Earshot's engine: give their own steps (docs link; Earshot
   through its plan and the user's yes).
-- ChatGPT Work: save each picked entry as its own private plugin with
+- ChatGPT: save each picked entry as its own private plugin with
   Plugin Creator, exactly as [Work entries](references/installation.md#chatgpt-work-an-entry-as-a-private-plugin)
   says: the upstream's skill files unchanged at the reviewed commit, and the
   upstream author, licence and link credited, never the user.
@@ -152,7 +153,7 @@ such as Creative Studio) needs Earshot's engine or the programs of an
 installed entry, install just those for that task: one line first, "I'm
 installing X because Y needs it", with how long it lasts from "Where
 installs go" (only this conversation in the Claude apps, a Claude Code
-cloud session or ChatGPT Work; once and for later on the user's computer in
+cloud session or ChatGPT; once and for later on the user's computer in
 Claude Code or Codex). Ask first for anything over about 300 MB (Earshot's
 engine included). An entry that is not installed is offered once when it
 clearly fits; a plugin added mid-conversation loads in a new conversation.
@@ -160,7 +161,7 @@ clearly fits; a plugin added mid-conversation loads in a new conversation.
 ## Host compatibility and independence
 
 Unless a row explicitly names another host, the catalog's "Works in" cells and slash-command examples describe
-Claude chat, Cowork and Claude Code. They do not establish ChatGPT Work or
+Claude chat, Cowork and Claude Code. They do not establish ChatGPT or
 Codex support for those third-party entries. Label that scope once above the
 catalog. For an individual tool in another host, check its current reviewed
 package and actual runtime requirements; otherwise report Unknown / NOT_RUN.
@@ -169,7 +170,7 @@ only; it neither bundles nor activates the other entries.
 
 Never rewrite or "adapt" a catalog entry's instructions, and never inspect
 or download entries on your own after Toolbox is installed. The one packaging
-route is [ChatGPT Work's private plugin](references/installation.md#chatgpt-work-an-entry-as-a-private-plugin):
+route is [ChatGPT's private plugin](references/installation.md#chatgpt-work-an-entry-as-a-private-plugin):
 the upstream's skill files copied unchanged and credited to their author.
 In Codex an entry without its own reviewed package is listed as available in
 Claude only; say so in one line and stop. Copying an upstream into a new package is not allowed
@@ -198,7 +199,7 @@ read that file before any Earshot step. Discovery for other plugins is
   are plans until the user agrees; then add `--yes`. Return a needed setup as
   `needs_consent` with that plan, not as a failure. Every setup question
   names the size and how long the engine lasts on this host, from "Where
-  installs go" (in ChatGPT Work, the Claude apps and a cloud session: only
+  installs go" (in ChatGPT, the Claude apps and a cloud session: only
   this conversation; on the user's computer: installed once).
 - `status` lists other runtime roots under `candidates` and never picks one;
   the user chooses `--root`. For an `unlocked_legacy` root, offer a new locked
@@ -222,7 +223,7 @@ read that file before any Earshot step. Discovery for other plugins is
 
 | Plugin | What it is for | How it helps Studio | Runs | Works in | Menu |
 | ------ | -------------- | ------------------- | ---- | -------- | ---- |
-| `earshot-audio` | Built into Toolbox: measures, selects and synthesizes audio, builds sound kits and assembles supplied recordings with cue and source evidence. | Gives Studio's films sound effects placed on the right frame and a loudness check before delivery. | session-install | Built into Toolbox. Installs its Python 3.12 engine (light about 470 MB) for the conversation after your yes; the full tier also downloads models (PyTorch, Hugging Face) and needs those hosts allowed. Claude Code (desktop, cloud, phone), Cowork, Codex and ChatGPT Work with public internet access on; fresh host activation NOT_RUN | Sound: loudness, sound effects and sync for your video |
+| `earshot-audio` | Built into Toolbox: measures, selects and synthesizes audio, builds sound kits and assembles supplied recordings with cue and source evidence. | Gives Studio's films sound effects placed on the right frame and a loudness check before delivery. | session-install | Built into Toolbox. Installs its Python 3.12 engine (light about 470 MB) for the conversation after your yes; the full tier also downloads models (PyTorch, Hugging Face) and needs those hosts allowed. Claude Code (desktop, cloud, phone), Cowork, Codex and ChatGPT with public internet access on; fresh host activation NOT_RUN | Sound: loudness, sound effects and sync for your video |
 | `logo-design` | Designs, critiques and delivers logos (brief, concepts, SVG construction, testing, brand guidelines) with a library of 1,400+ reference logos. | Gives Studio's brand and campaign work a real logo with construction and usage rules. | ready | Chat, Cowork and Claude Code (scripts need python3, which sessions have) | Design & web: logos with brand rules and SVG files |
 | `hallmark` | Designs web pages and app UIs that do not look AI-generated, with themes, a slop linter and optional generated images (Together AI). | Builds the landing page or app screen that a Studio campaign points to, without the AI look. | ready | Chat: skill. Cowork and Claude Code: skill plus optional screenshot scripts (Node, Chromium) | Design & web: pages and app screens that do not look AI-made |
 | `nateherk-design` | Builds premium scroll-driven websites (scrollytelling, motion, typography), optional kie.ai images. | Builds the scroll-driven website for a Studio campaign or brand story. | ready | Chat, Cowork and Claude Code | Design & web: premium scroll-driven websites |
@@ -247,94 +248,8 @@ read that file before any Earshot step. Discovery for other plugins is
 | ------ | -------------- | ------------------- | ---- | -------- | ---- |
 | `marketing-skills` | 52 marketing skills: CRO, copywriting, SEO, email, analytics and launch. | Adds the marketing side of a Studio campaign: positioning, landing-page copy, ads, email and launch. | ready | Chat, Cowork and Claude Code | Marketing: 52 skills for copy, SEO, ads, email and launch |
 
-## Details
+## Notes on each entry
 
-### earshot-audio
-
-- Use: built into Toolbox; nothing else to install as a plugin. Ask Toolbox to measure
-  audio, choose a sound, render cue effects or review sync (in Claude, `/toolbox:toolbox`
-  with the task). The separate `earshot-audio` plugin of Toolbox 1.0.x is retired.
-- Watch out: installing Toolbox does not install the engine or models. Check runtime
-  status and approve a setup plan when needed; an existing runtime is listed, never
-  picked for you. It works without Studio or other catalog entries. Full-tier
-  inference and fresh host activation remain NOT_RUN.
-- Review: https://github.com/FrameCoreWorks/framecore-works-toolbox/blob/main/reviews/earshot-audio.md
-
-### logo-design
-
-- Use: ask for a logo or a logo critique, or `/logo-design:logo-design`.
-- Watch out: the reference library holds real trademarks; do not ship them.
-- Review: https://github.com/FrameCoreWorks/framecore-works-toolbox/blob/main/reviews/logo-design.md
-
-### antislop
-
-- Use: loads by description on UI, copy and code work; `/antislop:antislop` for the full rule set.
-- Watch out: its skills may load on many tasks; disable it in projects where you do not want its rules.
-- Review: https://github.com/FrameCoreWorks/framecore-works-toolbox/blob/main/reviews/antislop.md
-
-### hallmark
-
-- Use: describe the page or redesign, or `/hallmark:hallmark`.
-- Watch out: generated images go to Together AI only with `TOGETHER_API_KEY`; do not run `install-hook.mjs` unless you want a lint hook.
-- Review: https://github.com/FrameCoreWorks/framecore-works-toolbox/blob/main/reviews/hallmark.md
-
-### nateherk-design
-
-- Use: ask for a scroll-driven landing page, or `/nateherk-design:scroll-craft`.
-- Watch out: images go to kie.ai only with `KIE_AI_API_KEY`.
-- Review: https://github.com/FrameCoreWorks/framecore-works-toolbox/blob/main/reviews/nateherk-design.md
-
-### sepia
-
-- Use: ask to de-AI a text, or `/sepia:sepia`.
-- Watch out: overlaps with Studio's Humanizer.
-- Review: https://github.com/FrameCoreWorks/framecore-works-toolbox/blob/main/reviews/sepia.md
-
-### web-quality-skills
-
-- Use: ask to audit or speed up a page, or `/web-quality-skills:web-quality-audit`.
-- Watch out: no special setup.
-- Review: https://github.com/FrameCoreWorks/framecore-works-toolbox/blob/main/reviews/web-quality-skills.md
-
-### marketing-skills
-
-- Use: ask a marketing task (landing page copy, CRO audit, email sequence).
-- Watch out: integrations reach external services only with their API keys.
-- Review: https://github.com/FrameCoreWorks/framecore-works-toolbox/blob/main/reviews/marketing-skills.md
-
-### wondelai-ux-design
-
-- Use: ask a task in this area or call `/wondelai-ux-design:` and pick a skill.
-- Watch out: none.
-- Review: https://github.com/FrameCoreWorks/framecore-works-toolbox/blob/main/reviews/wondelai-ux-design.md
-
-### taste-skill
-
-- Use: Ask for a landing page, a product page or an app screen with a strong art direction.
-- Watch out: Found pictures keep their own licences; check each before client use. Its finish gate runs as a Stop hook while the skill is loaded (local, writes `.taste-skill/` in the project).
-- Review: https://github.com/FrameCoreWorks/framecore-works-toolbox/blob/main/reviews/taste-skill.md
-
-### pinterest-references
-
-- Use: Ask for a moodboard, style research or a reference pack; the skill searches Pinterest and saves picked pins into `references/pinterest/` with a `.reference.json` (pin link, author, query, date).
-- Watch out: References only: Pinterest images belong to their authors and never go into finished work (use Open Assets for usable media). Needs Google Chrome in its standard place; the server sets an ordinary Chrome user agent to read pinterest.com without signing in (owner exception recorded in the review). Pinterest's terms restrict automated collection: say so when offering it, install it only on an explicit opt-in, and keep searches small and occasional.
-- Review: https://github.com/FrameCoreWorks/framecore-works-toolbox/blob/main/reviews/pinterest-references.md
-
-### pdf-design
-
-- Use: ask for an offer, report, one-pager or deck as PDF, or `/pdf-design:pdf-design`.
-- Watch out: it may download a Google font on its own, and it can read a brand site you name; both requests look like Chrome (owner-approved exception). To avoid that, ask for the bundled fonts only. Printing again replaces its `<name>-review` folder.
-- Review: https://github.com/FrameCoreWorks/framecore-works-toolbox/blob/main/reviews/pdf-design.md
-
-### rife-interpolate
-
-- Use: ask to smooth a clip, raise its frame rate or make slow motion; the skill shows the download plan, installs after your yes and checks the frames.
-- Watch out: interpolation invents frames, so fast motion, text and edges need a look; one shot per run. Motion rendered from code is better rendered again at the target frame rate.
-- Review: https://github.com/FrameCoreWorks/framecore-works-toolbox/blob/main/reviews/rife-interpolate.md
-
-### rea
-
-- Use: Ask how a feature of an app, a bundle or a binary works; the skill calls the `rea` MCP tools.
-- Watch out: Lawful targets only; native binaries need Ghidra, IDA or Hopper.
-- Review: https://github.com/FrameCoreWorks/framecore-works-toolbox/blob/main/reviews/rea.md
-
+How to use an entry, what to watch out for and its review link are in
+[references/entries.md](references/entries.md). Read only the section of the
+entry the user asked about or picked; the plain list never needs it.

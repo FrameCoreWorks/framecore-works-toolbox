@@ -1,5 +1,15 @@
 # Changes
 
+## Toolbox 1.23.0 — 2026-12-23
+
+Trigger: owner request 2026-12-23 to make the descriptions and READMEs of all plugins clear and consistent with Creative Studio.
+
+- The index skill is a fifth shorter (24.8 to 19.8 KB): "Use" and "Watch out" notes moved to `references/entries.md` and are read only for the entry the user asks about. A new check keeps the notes and the list in step.
+- README rewritten for ordinary users: what Toolbox is, the catalogue, what reaches further than instructions, install by pasting the link. The same shape as the other FrameCore Works repositories.
+- Fix: `docs/toolbox.md` said "16 marketplace tools" and "no scripts"; both were out of date. `docs/architecture.md` still described Earshot as a separate plugin.
+- Public text says "ChatGPT" instead of "ChatGPT Work" (owner 2026-12-22).
+- No entry added, updated or removed; no change to Earshot. Checks: `docs/verification.md`.
+
 ## Toolbox 1.22.1 — 2026-12-22
 
 Trigger: Dependabot alerts (owner request 2026-12-22, "zrób to, co dependa pod zalecenia").

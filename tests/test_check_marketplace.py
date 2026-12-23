@@ -319,6 +319,17 @@ class CheckMarketplaceTest(unittest.TestCase):
         self.write_entry_files()
         self.assertEqual(self.errors(), [])
 
+    def test_index_notes_have_one_section_per_listed_entry(self):
+        self.write_manifest([self.write_index(), entry()])
+        self.write_entry_files()
+        notes = self.root / "plugins/toolbox/skills/toolbox/references/entries.md"
+        notes.parent.mkdir(parents=True)
+        notes.write_text("# Notes\n\n## demo\n\n- Use: x\n")
+        self.assertEqual(self.errors(), [])
+        notes.write_text("# Notes\n\n## gone\n\n- Use: x\n")
+        self.assert_error("entries.md has no section for 'demo'")
+        self.assert_error("entries.md has a section for 'gone'")
+
     def test_index_must_list_every_entry(self):
         self.write_manifest([self.write_index(listed=()), entry()])
         self.write_entry_files()

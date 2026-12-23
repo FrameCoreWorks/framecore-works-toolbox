@@ -1,6 +1,6 @@
 # Install from the toolbox in Claude
 
-For ChatGPT Work or Codex, use the [installation overview](../INSTALL.md).
+For ChatGPT or Codex, use the [installation overview](../INSTALL.md).
 This page documents the Claude route.
 
 The toolbox includes a Claude plugin marketplace in a public GitHub repo:

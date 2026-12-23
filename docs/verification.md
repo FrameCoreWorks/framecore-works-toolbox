@@ -1,5 +1,13 @@
 # Portable catalog verification
 
+## Toolbox 1.23.0, shorter index and new README — 2026-12-23
+
+Baseline: GitHub `main` at `b92fb81`, Claude Code cloud container.
+
+- Unit, marketplace, package and Earshot tests and `claude plugin validate`: PASS. Isolated install of `toolbox` from
+  this repository: PASS, `references/entries.md` present.
+- NOT_RUN: a fresh conversation with 1.23.0, claude.ai, Cowork, Codex and ChatGPT.
+
 ## Toolbox 1.22.1, filelock — 2026-12-22
 
 - Unit, marketplace, package and Earshot tests run on the branch; CI on the pull request.

@@ -7,7 +7,7 @@ all three hosts; adding the catalog does not install its listed tools.
 | Host | Route | Installed component |
 | --- | --- | --- |
 | Claude apps / Claude Code | [Claude installation](docs/install.md) | Marketplace plus selected individual plugins |
-| ChatGPT Work | [ChatGPT installation](CHATGPT_INSTALL.md) | One private portable `toolbox` package through Plugin Creator |
+| ChatGPT | [ChatGPT installation](CHATGPT_INSTALL.md) | One private portable `toolbox` package through Plugin Creator |
 | Codex | [Codex installation](CODEX_INSTALL.md) | Local plugin where supported, or one native entry backed by the complete catalog bundle |
 
 With Creative Studio in Claude, Toolbox comes from Studio's marketplace
