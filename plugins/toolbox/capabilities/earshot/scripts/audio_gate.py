@@ -193,11 +193,11 @@ def screen(args):
 def master_verdict(m, target, tolerance, tp_max):
     problems = []
     lufs, tp = m.get('integrated_lufs'), m.get('true_peak_db')
-    if lufs is None or math.isinf(lufs) or lufs < target - tolerance:
+    if lufs is None or not math.isfinite(lufs) or lufs < target - tolerance:
         problems.append(f'too_quiet: {lufs} LUFS (target {target} +- {tolerance})')
     elif lufs > target + tolerance:
         problems.append(f'too_loud: {lufs} LUFS (target {target} +- {tolerance})')
-    if tp is None or tp > tp_max:
+    if tp is None or not math.isfinite(tp) or tp > tp_max:
         problems.append(f'true_peak_over: {tp} dBTP (max {tp_max})')
     return {'verdict': 'FAIL' if problems else 'PASS', 'problems': problems}
 

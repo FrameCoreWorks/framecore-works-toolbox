@@ -52,6 +52,11 @@ class ParseTest(unittest.TestCase):
         self.assertEqual(gate.max_length('door_slam.wav', None), gate.ONESHOT_MAX_S)
         self.assertEqual(gate.max_length('whoosh.wav', 0.8), 0.8)
 
+    def test_nonfinite_master_levels_cannot_pass(self):
+        for field in ('integrated_lufs', 'true_peak_db'):
+            reading = {'integrated_lufs': -14, 'true_peak_db': -2, field: float('nan')}
+            self.assertEqual(gate.master_verdict(reading, -14, 1, -1)['verdict'], 'FAIL')
+
     def test_master_verdict(self):
         ok = gate.master_verdict({'integrated_lufs': -14.3, 'true_peak_db': -1.2}, target=-14.0, tolerance=1.0, tp_max=-1.0)
         self.assertEqual(ok['verdict'], 'PASS')
