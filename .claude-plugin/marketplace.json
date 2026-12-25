@@ -14,7 +14,7 @@
       "metadata": {
         "firstParty": true
       },
-      "version": "1.25.3"
+      "version": "1.25.4"
     },
     {
       "name": "logo-design",
@@ -159,7 +159,7 @@
     {
       "name": "rife-interpolate",
       "description": "Smoother video and slow motion with RIFE frame interpolation on your graphics card; the pinned program downloads once after your yes.",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "category": "creative",
       "source": "./plugins/rife-interpolate"
     },
