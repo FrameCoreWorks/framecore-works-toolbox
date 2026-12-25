@@ -54,8 +54,8 @@ Here is the list. Choose the numbers you want to add:
 
 2. Two blocks, or three when a `computer` row exists, numbered continuously
    (1, 2, 3 ... across all of them):
-   - **Ready to use** (rows with Runs `ready`): work as soon as they are
-     added.
+   - **Guidance ready when added** (rows with Runs `ready`). Keep any
+     output limits in the menu text.
    - **Also installs programs** (rows with Runs `session-install`). Under
      the heading, one line saying they install programs such as Node,
      ffmpeg or a browser when first used, how long those last on this host
@@ -109,6 +109,13 @@ asks about one entry, give its full "What it is for", "How it helps Studio",
 and the review link.
 
 ## After the user picks numbers
+
+Resolve numbers against the last list actually shown, including a filtered list.
+A new task closes it. “All” covers only the eligible entries on that list.
+Ask separately before large downloads, even on “all”.
+For `pdf-design` and `taste-skill`, check Node 22+ and the browser before
+promising a printed file or live page check. If unavailable, offer a draft
+of the first page and say what still needs printing or checking.
 
 The picked numbers (or "all") are the user's request for those entries. For each one,
 in order, say in one plain sentence what will be added and where, then follow
@@ -242,9 +249,9 @@ read that file before any Earshot step. Discovery for other plugins is
 | `nateherk-design` | Builds premium scroll-driven websites (scrollytelling, motion, typography), optional kie.ai images. | Builds the scroll-driven website for a Studio campaign or brand story. | ready | Chat, Cowork and Claude Code | Design & web: premium scroll-driven websites |
 | `sepia` | Removes AI patterns from fiction and professional prose without changing what it says. | Gives Studio's scripts and copy a second pass that removes AI-sounding prose. | ready | Chat, Cowork and Claude Code | Writing: removes the AI tone from text (overlaps with Studio's Humanizer) |
 | `wondelai-ux-design` | UX and UI design skills. | Adds UX and UI design method when a Studio project includes an app or site screen. | ready | Chat, Cowork and Claude Code | Design & web: UX and UI method for app and site screens |
-| `taste-skill` | Art direction for landing pages, product pages, dashboards and app screens, with openly licensed pictures and a real-browser check. | Gives Studio's web and screen work a researched art direction and a browser check. | ready | Chat: skill. Cowork and Claude Code: skill plus a browser check that installs for the conversation | Design & web: art direction for landing pages and screens |
+| `taste-skill` | Art direction for landing pages, product pages, dashboards and app screens, with openly licensed pictures and a real-browser check. | Gives Studio's web and screen work a researched art direction and a browser check. | ready | Chat: skill. Cowork and Claude Code: skill plus a browser check that installs for the conversation | Design & web: art direction for pages and screens (live checks need Node 22+ and a browser) |
 | `pinterest-references` | Moodboards and style, typography and composition references from public Pinterest pins, searched by keyword through a pinned local MCP server; each saved image keeps its pin link and author. References only, not licensed assets. | Feeds Studio's reference packs and style research with real-world examples, kept apart from usable assets. | session-install | Claude Code on a computer with Google Chrome in its standard place, and Claude Code cloud (which has it); Node.js with npx fetches the pinned server; Cowork Unknown; Codex through its own `.codex-plugin` package; chat: skill only, no search | Design & web: Pinterest moodboards and style references (not assets) |
-| `pdf-design` | Designs client-ready PDFs page by page (offers, reports, one-pagers, 16:9 decks) with six themes, Polish letters and a check of every page. | Turns a Studio brief, offer or campaign summary into a designed PDF for the client. | ready | Cowork and Claude Code: Node 22+ and Chrome, Chromium or Edge. Chat: skill; printing depends on the session | Design & web: designed PDFs such as offers, reports and decks |
+| `pdf-design` | Designs client-ready PDFs page by page (offers, reports, one-pagers, 16:9 decks) with six themes, Polish letters and a check of every page. | Turns a Studio brief, offer or campaign summary into a designed PDF for the client. | ready | Cowork and Claude Code: Node 22+ and Chrome, Chromium or Edge. Chat: skill; printing depends on the session | Design & web: plan offers and reports here (PDF printing needs Node 22+ and a browser) |
 | `rife-interpolate` | Smooths footage (24 or 30 to 60 fps), makes slow motion and fills in low-frame-rate renders with RIFE frame interpolation on the graphics card. | Gives Studio's edits smooth slow motion and higher frame rates from the footage it already has. | session-install | Claude Code on a Mac (Apple Silicon or Intel) or Linux; downloads the pinned program (about 830 MB once, about 45 MB kept) after your yes; needs ffmpeg; in the cloud it first installs a software Vulkan driver (Mesa) after your yes and runs on the CPU, about 2 h for 23 s of full-HD 60 fps, so the Mac is much faster; Cowork Unknown; chat: skill only | Video & animation: smoother footage and slow motion |
 
 ### Dev tools

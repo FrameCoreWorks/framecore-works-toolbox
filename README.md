@@ -47,8 +47,8 @@ Motion graphics tools live in [FrameMotion](https://github.com/FrameCoreWorks/fr
 **Good to know before you add one.** Most entries are instructions with local scripts. These reach further:
 
 - `antislop`, `rea` and `pinterest-references` start a local helper program (an MCP server); `pinterest-references` opens Google Chrome in the background to search Pinterest.
-- `taste-skill` checks its pages in a local browser and runs a finishing check while it is in use.
-- `pdf-design` prints through your Chrome and looks like a normal browser when it downloads a Google font or reads a brand's site.
+- `taste-skill` can guide page design in chat. Its browser checks need Node 22 or newer and a local browser. In Claude Code its finishing check runs when Claude stops while the skill is loaded.
+- `pdf-design` can plan pages in chat. Printing requires Node 22 or newer and a [supported browser](docs/pdf-design.md#setup-after-install). It identifies itself as a browser when it downloads a Google font or reads a brand site.
 - `rife-interpolate` downloads its program (about 830 MB, once) after your yes.
 - `nateherk-design` and `hallmark` can order pictures from a paid service, only when you give them your own key.
 
