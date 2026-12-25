@@ -184,10 +184,26 @@ def probe(path):
     return Fraction(stream["r_frame_rate"]), stream["width"], stream["height"], has_audio
 
 
+def parse_fps(text):
+    try:
+        fps = Fraction(text)
+        if fps <= 0:
+            raise ValueError
+        return fps
+    except (ValueError, ZeroDivisionError):
+        raise argparse.ArgumentTypeError("use a positive frame rate such as 60 or 60000/1001")
+
+
+def check_target(src_fps, fps):
+    if fps is not None and Fraction(str(fps)) <= src_fps:
+        raise ValueError("Interpolation needs a higher frame rate. Keep the source rate or downsample with FFmpeg.")
+
+
 def target_frames(count, src_fps, fps=None, factor=None):
     """Frames RIFE must produce so that the output keeps the source duration."""
-    if fps:
-        return max(count, round(count * Fraction(str(fps)) / src_fps))
+    if fps is not None:
+        check_target(src_fps, fps)
+        return round(count * Fraction(str(fps)) / src_fps)
     return count * int(factor or 2)
 
 
@@ -224,8 +240,12 @@ def cmd_run(args):
                      "next": "ask the user, then: apt-get install -y " + " ".join(LINUX_VULKAN)}, 9)
     src, dst = Path(args.input).resolve(), Path(args.output).resolve()
     src_fps, width, height, has_audio = probe(src)
+    try:
+        check_target(src_fps, args.fps)
+    except ValueError as error:
+        return emit({"status": "error", "reason": str(error)}, 2)
     if ratio_needs_v4(src_fps, args.fps) and not args.model.startswith("rife-v4"):
-        return emit({"status": "error", "reason": f"{float(src_fps):g} to {args.fps:g} fps needs a rife-v4 model"}, 2)
+        return emit({"status": "error", "reason": f"{float(src_fps):g} to {args.fps} fps needs a rife-v4 model"}, 2)
     work = Path(tempfile.mkdtemp(prefix="rife-", dir=args.work_dir))
     frames_in, frames_out = work / "in", work / "out"
     frames_in.mkdir()
@@ -294,7 +314,7 @@ def main():
     run.add_argument("output")
     rate = run.add_mutually_exclusive_group()
     rate.add_argument("--factor", type=int, choices=(2, 3, 4, 8))
-    rate.add_argument("--fps", type=float)
+    rate.add_argument("--fps", type=parse_fps, help="higher output rate, e.g. 60 or 60000/1001")
     run.add_argument("--slowmo", action="store_true", help="keep the frame rate: the clip plays slower")
     run.add_argument("--model", default=DEFAULT_MODELS[0])
     run.add_argument("--max-height", type=int, help="scale down first (cloud previews, e.g. 960)")
