@@ -1,5 +1,14 @@
 # Changes
 
+## Toolbox 1.25.3 — 2026-12-25
+
+Trigger: the owner's full review of the plugins (Codex GPT-6.3 Astra analysis, reviewed patch by patch).
+
+- Earshot checks large files a little at a time, calculates spectra in faster batches when NumPy is there, measures effects in one pass without trailing silence, and no longer lets invalid loudness or peak readings pass.
+- Cue checks tell an unheard section from a moment past the end of the recording.
+- Frame-rate smoothing accepts exact fractional rates and stops early when the target is too low.
+- Setup finds renamed copies of Toolbox; the menu says what printing and live checks need.
+
 ## Toolbox 1.25.2 — 2026-12-23
 
 Trigger: owner request 2026-12-23 (better sound effects and music in all plugins). Effects made in code for one film had no honest check: a switch rang like a cowbell and nothing said so.

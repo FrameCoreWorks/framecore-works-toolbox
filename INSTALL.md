@@ -10,9 +10,10 @@ all three hosts; adding the catalog does not install its listed tools.
 | ChatGPT | [ChatGPT installation](CHATGPT_INSTALL.md) | One private portable `toolbox` package through Plugin Creator |
 | Codex | [Codex installation](CODEX_INSTALL.md) | Local plugin where supported, or one native entry backed by the complete catalog bundle |
 
-With Creative Studio in Claude, Toolbox comes from Studio's marketplace
-(`toolbox@framecore-works`) and is installed with Studio; add this
-marketplace only for catalog entries, never for a second `toolbox`
+With Creative Studio in Claude, use Studio's marketplace
+(`toolbox@framecore-works`). Claude Code installs the dependency with Studio.
+In the Claude apps enable it separately. Add this marketplace only for
+catalog entries, never for a second `toolbox`
 ([details](docs/install.md)).
 
 This GitHub repository is public; no GitHub sign-in is needed to read it.

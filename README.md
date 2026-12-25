@@ -2,7 +2,7 @@
 
 A checked list of extra tools for **Claude, Codex and ChatGPT**, maintained by FrameCore Works. Type `toolbox` and you get a numbered list of plugins for design, writing, video, marketing and code; you say which numbers you want, and the assistant adds them. Every tool works without an account and without a required API key.
 
-**Current plugin version: 1.25.2.** Toolbox works on its own. It is also a companion of [FrameCore Works Creative Studio](https://github.com/FrameCoreWorks/framecore-works-creative-studio), which hands it sound work through the shared `framecore-task-result/1` contract.
+**Current plugin version: 1.25.3.** Toolbox works on its own. It is also a companion of [FrameCore Works Creative Studio](https://github.com/FrameCoreWorks/framecore-works-creative-studio), which hands it sound work through the shared `framecore-task-result/1` contract.
 
 **Install:** paste this repository's link into your assistant and ask it to install Toolbox; see [Install](#install) for each host.
 
@@ -47,8 +47,8 @@ Motion graphics tools live in [FrameMotion](https://github.com/FrameCoreWorks/fr
 **Good to know before you add one.** Most entries are instructions with local scripts. These reach further:
 
 - `antislop`, `rea` and `pinterest-references` start a local helper program (an MCP server); `pinterest-references` opens Google Chrome in the background to search Pinterest.
-- `taste-skill` checks its pages in a local browser and runs a finishing check while it is in use.
-- `pdf-design` prints through your Chrome and looks like a normal browser when it downloads a Google font or reads a brand's site.
+- `taste-skill` can guide page design in chat. Its browser checks need Node 22 or newer and a local browser. In Claude Code its finishing check runs when Claude stops while the skill is loaded.
+- `pdf-design` can plan pages in chat. Printing requires Node 22 or newer and a [supported browser](docs/pdf-design.md#setup-after-install). It identifies itself as a browser when it downloads a Google font or reads a brand site.
 - `rife-interpolate` downloads its program (about 830 MB, once) after your yes.
 - `nateherk-design` and `hallmark` can order pictures from a paid service, only when you give them your own key.
 

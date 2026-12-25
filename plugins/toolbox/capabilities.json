@@ -2,7 +2,7 @@
   "schema": "framecore-capabilities/1",
   "plugin": {
     "name": "toolbox",
-    "version": "1.25.2"
+    "version": "1.25.3"
   },
   "entry_skill": "skills/toolbox/SKILL.md",
   "contract_versions": [

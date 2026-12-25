@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import wave
 
 SCRIPTS = Path(__file__).resolve().parents[2] / 'plugins/toolbox/capabilities/earshot/scripts'
@@ -59,6 +60,21 @@ def add(*tracks):
     return array.array('f', (sum(v) for v in zip(*tracks)))
 
 
+class Spectra(unittest.TestCase):
+    def test_pairs_partial_batches_and_no_numpy(self):
+        signal = noise(10, .1)
+        for length in (0, sm.SIZE, sm.SIZE + sm.HOP, sm.SIZE + sm.HOP + 1, sm.SIZE + 3 * sm.HOP, len(signal)):
+            x = signal[:length]
+            with mock.patch.dict(sys.modules, numpy=None):
+                expected = sm.spectra(x)
+            self.assertEqual(len(expected), len(range(0, length - sm.SIZE, sm.HOP)) // 2 * 2)
+            actual = sm.spectra(x)
+            self.assertEqual(len(actual), len(expected))
+            for a, b in zip(actual, expected):
+                self.assertEqual(len(a), sm.SIZE // 2)
+                self.assertLess(max(abs(x - y) for x, y in zip(a, b)), 1e-9)
+
+
 @unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'needs FFmpeg')
 class SoundMap(unittest.TestCase):
     @classmethod
@@ -84,6 +100,18 @@ class SoundMap(unittest.TestCase):
 
     def test_the_music_map_is_frame_cuts_own_file(self):
         self.assertEqual(hashlib.sha256((SCRIPTS / 'music_map.py').read_bytes()).hexdigest(), SHARED)
+
+    def test_coverage_and_end_are_distinct(self):
+        path = self.save('song.wav', song(5))
+        cues = [{'t': t} for t in (2, 3.5, 6)]
+        report = sm.check_cues(path, cues, max_seconds=2)
+        self.assertEqual(report['analyzed_seconds'], 2)
+        self.assertEqual([row['status'] for row in report['cues']], ['outside_coverage', 'outside_coverage', 'after_the_end'])
+        with mock.patch.object(sm, 'probe', return_value={'duration_s': 0}):
+            self.assertEqual(sm.check_cues(path, cues, max_seconds=2)['cues'][1]['status'], 'unknown_duration')
+        result = subprocess.run([sys.executable, str(SCRIPTS / 'sound_map.py'), 'cues', str(path),
+                                 '--cues', '3.5', '--max-seconds', '5', '--json'], check=True, capture_output=True)
+        self.assertEqual(json.loads(result.stdout)['cues'][0]['status'], 'on')
 
     def test_voice_then_silence_then_music(self):
         track = self.speech + array.array('f', [0]) * (3 * RATE) + song(16)

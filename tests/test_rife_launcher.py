@@ -5,6 +5,7 @@ import json
 import os
 import tempfile
 import unittest
+from unittest import mock
 from contextlib import redirect_stdout
 from fractions import Fraction
 from pathlib import Path
@@ -46,6 +47,30 @@ class RifeLauncherTest(unittest.TestCase):
         self.assertEqual(rife.target_frames(30, Fraction(30000, 1001), fps=60), 60)
         self.assertEqual(rife.target_frames(10, Fraction(24), factor=4), 40)
         self.assertEqual(rife.target_frames(10, Fraction(24)), 20)
+
+    def test_lower_or_equal_rates_stop_before_extracting_any_frames(self):
+        for rate in (30, 60, 0, -1):
+            with self.subTest(rate=rate), self.assertRaises(ValueError):
+                rife.target_frames(120, Fraction(60), fps=rate)
+        model = rife.DEFAULT_MODELS[0]
+        with mock.patch.object(rife, 'read_receipt', return_value={'models': [model]}), \
+             mock.patch.object(rife, 'vulkan_ready', return_value=True), mock.patch.object(rife.shutil, 'which', return_value='tool'), \
+             mock.patch.object(rife, 'probe', return_value=(Fraction(60), 160, 90, True)), mock.patch.object(rife.tempfile, 'mkdtemp') as work:
+            for rate in ('30', '60/1'):
+                log = io.StringIO()
+                with mock.patch('sys.argv', ['rife', 'run', 'in.mp4', 'out.mp4', '--fps', rate]), redirect_stdout(log):
+                    self.assertEqual(rife.main(), 2)
+                self.assertIn('higher', json.loads(log.getvalue())['reason'])
+            work.assert_not_called()
+
+    def test_exact_fraction_reaches_the_encoder_rate_calculation(self):
+        with mock.patch('sys.argv', ['rife', 'run', 'in.mp4', 'out.mp4', '--fps', '60000/1001']), \
+             mock.patch.object(rife, 'cmd_run') as run:
+            rife.main()
+        fps = run.call_args.args[0].fps
+        self.assertEqual(fps, Fraction(60000, 1001))
+        self.assertFalse(rife.ratio_needs_v4(Fraction(30000, 1001), fps))
+        self.assertEqual(rife.target_frames(30000, Fraction(30000, 1001), fps=fps), 60000)
 
     def test_only_power_of_two_multiples_work_without_v4(self):
         self.assertTrue(rife.ratio_needs_v4(Fraction(24), 60))

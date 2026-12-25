@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 TOOLBOX = Path(__file__).resolve().parents[2] / 'plugins' / 'toolbox'
 spec = importlib.util.spec_from_file_location('toolbox_audio_gate', TOOLBOX / 'capabilities/earshot/scripts/audio_gate.py')
@@ -52,6 +53,19 @@ class ParseTest(unittest.TestCase):
         self.assertEqual(gate.max_length('door_slam.wav', None), gate.ONESHOT_MAX_S)
         self.assertEqual(gate.max_length('whoosh.wav', 0.8), 0.8)
 
+    def test_duration_and_silence_are_different(self):
+        self.assertEqual(gate.active_length('silence_start: 0', 4), 0)
+        self.assertIsNone(gate.active_length('', None))
+        gap = 'silence_start: 0.1 silence_end: 2.2 '
+        self.assertEqual(gate.active_length(gap, 4), 4)
+        self.assertEqual(gate.active_length(gap + 'silence_start: 3 silence_end: 4', 4.03, 4), 3)
+        self.assertEqual(gate.active_length(gap + 'silence_start: 3 silence_end: 3.998', 4), 4)
+
+    def test_nonfinite_master_levels_cannot_pass(self):
+        for field in ('integrated_lufs', 'true_peak_db'):
+            reading = {'integrated_lufs': -14, 'true_peak_db': -2, field: float('nan')}
+            self.assertEqual(gate.master_verdict(reading, -14, 1, -1)['verdict'], 'FAIL')
+
     def test_master_verdict(self):
         ok = gate.master_verdict({'integrated_lufs': -14.3, 'true_peak_db': -1.2}, target=-14.0, tolerance=1.0, tp_max=-1.0)
         self.assertEqual(ok['verdict'], 'PASS')
@@ -84,6 +98,30 @@ class FfmpegTest(unittest.TestCase):
         self.assertIn('too_long', rows['whoosh_long.wav']['flags'])
         self.assertEqual(rows['boom.wav']['verdict'], 'reject')
 
+    def test_padded_silent_and_short_sounds(self):
+        padded = make(self.dir / 'pad.wav', 'sine=d=0.3:r=48000', 'apad', 4)
+        silent = make(self.dir / 'empty.wav', 'anullsrc=r=48000:cl=mono', seconds=4)
+        tick = make(self.dir / 'tick.wav', 'sine=r=48000', seconds=.02)
+        for path, active in ((padded, .3), (silent, 0), (tick, .02)):
+            measured = gate.measure_sfx(path)
+            self.assertAlmostEqual(measured['active_s'], active, places=3)
+            self.assertNotIn('too_long', gate.sfx_flags(measured, 1.2))
+        self.assertIn('too_quiet', gate.sfx_flags(gate.measure_sfx(silent), 1.2))
+
+    def test_split_bands_and_unlabelled_fallback_agree_on_the_first_track(self):
+        path = self.dir / 'two.mkv'
+        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'sine=f=50:r=48000:d=1',
+                        '-f', 'lavfi', '-i', 'sine=f=2000:r=48000:d=1', '-map', '0:a', '-map', '1:a', '-ac:a:1', '2',
+                        '-disposition:a:0', '0', '-disposition:a:1', 'default', '-c:a', 'pcm_s16le', str(path)], check=True)
+        measured = gate.measure_sfx(path)
+        self.assertIn('boomy', gate.sfx_flags(measured, 2))
+        real = gate.analysis_log
+        def unlabelled(path, *args):
+            return 'no filter labels' if '-filter_complex' in args else real(path, *args)
+        with mock.patch.object(gate, 'analysis_log', side_effect=unlabelled) as calls:
+            self.assertEqual(gate.measure_sfx(path), measured)
+            self.assertEqual(calls.call_count, 4)
+
     def test_screen_sets_gain_against_the_bed(self):
         bed = make(self.dir / 'bed.wav', 'sine=frequency=440', 'volume=-20dB', 3.0)
         hit = make(self.dir / 'hit.wav', 'sine=frequency=1000', 'volume=-6dB,afade=t=out:st=0.1:d=0.3', 0.4)
@@ -94,6 +132,16 @@ class FfmpegTest(unittest.TestCase):
         # hit RMS peak ~ -9 dBFS, bed RMS ~ -23 dBFS: hit should come down to bed + 6 = -17, so about -8 dB
         self.assertAlmostEqual(row['gain_db'], (report['bed']['rms_db'] + 6) - row['rms_peak_db'], places=1)
         self.assertLess(row['gain_db'], -5)
+
+    def test_screen_optimization_does_not_switch_the_master_track(self):
+        path = self.dir / 'master.mkv'
+        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'sine=f=1000:r=48000:d=4',
+                        '-f', 'lavfi', '-i', 'sine=f=500:r=48000:d=4', '-map', '0:a', '-map', '1:a',
+                        '-filter:a:0', 'volume=7dB', '-filter:a:1', 'volume=-23dB', '-ac:a:1', '2',
+                        '-disposition:a:0', '0', '-disposition:a:1', 'default', '-c:a', 'pcm_s16le', str(path)], check=True)
+        code, out, err = call(['master', str(path), '--json'])
+        self.assertEqual(code, 1, err)
+        self.assertLess(json.loads(out)['integrated_lufs'], -40)
 
     def test_master_pass_and_fail_with_loudnorm_mode(self):
         loud = make(self.dir / 'loud.wav', 'anoisesrc=color=pink:amplitude=0.3', 'loudnorm=I=-14:TP=-2:linear=false', 12)
