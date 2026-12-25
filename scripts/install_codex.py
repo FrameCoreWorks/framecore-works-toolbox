@@ -18,6 +18,26 @@ def overlaps(a, b):
     return a == b or a in b.parents or b in a.parents
 
 
+def check_identity(skills, name):
+    """A user may have renamed the directory but kept its native entry."""
+    for path in skills.glob('*/SKILL.md'):
+        lines = path.read_text(encoding='utf-8-sig').splitlines()
+        if not lines or lines[0].strip() != '---':
+            continue
+        for line in lines[1:]:
+            if line.strip() in ('---', '...'):
+                break
+            match = re.match(r"""^(?:name|"name"|'name')\s*:\s*(.*)$""", line)
+            if match:
+                value = re.split(r'\s+#', match[1], maxsplit=1)[0].strip()
+                if value.startswith('"'):
+                    value = json.loads(value)
+                elif value.startswith("'") and value.endswith("'"):
+                    value = value[1:-1].replace("''", "'")
+                if value == name:
+                    raise ValueError(f'Existing skill identity {name} in {path}. Inspect it before installing.')
+
+
 def entry_text(bundle, name='toolbox', skill='toolbox', description='Show the FrameCore Works Toolbox catalog and installation routes.'):
     return ('---\nname: ' + name + '\ndescription: ' + json.dumps(description) + '\n---\n\n'
             '# ' + name + '\n\n'
@@ -74,6 +94,7 @@ def run(action, repo, skills, bundle, source_commit, plugin_name="toolbox"):
     if target.exists() or bundle.exists():
         verify()
         return {**result, 'status': 'already_up_to_date', 'writes': 0}
+    check_identity(skills, plugin_name)
     if action == 'plan':
         return {**result, 'status': 'READY', 'writes': 0,
                 'entry': str(target), 'bundle': str(bundle)}

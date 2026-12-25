@@ -8,14 +8,25 @@ invent CLI commands or install both routes for the same user/scope.
 
 ## Plugin route (recommended where Codex has a plugin manager)
 
-Codex CLI 0.166.0 installs plugins from a marketplace (checked 2026-10-31; `codex plugin marketplace --help` shows whether this Codex can). Toolbox is listed only in its own marketplace (since Creative Studio 1.163.1, whose marketplace no longer carries a copy), with or without Studio:
+Check the user's ChatGPT Work account, enabled plugins and native skills first. Account copies can be absent from `codex plugin list`. Keep one route per plugin. If a copy exists, update it through its current route. Inspect local edits and get the user's approval before removing a duplicate.
 
-```sh
-codex plugin marketplace add FrameCoreWorks/framecore-works-toolbox
-codex plugin add toolbox@framecore-works-toolbox
-```
+Check `codex plugin marketplace --help` for plugin management. If Toolbox is missing and installation is authorized, use one route.
 
-A `toolbox@framecore-works` installed from an older Studio marketplace is replaced: `codex plugin remove toolbox@framecore-works`, then the two lines above (the install was checked 2026-10-31 with Codex CLI 0.166.0; the removal of an old copy is NOT_RUN). Toolbox's marketplace also lists the third-party catalog entries; in Codex install only those the catalog marks with a Codex route. The skill is then `toolbox:toolbox`; update with `codex plugin marketplace upgrade framecore-works-toolbox` and the same `codex plugin add`. Never also create the native entry below for the same user: both would load.
+- With Creative Studio, use Studio's `framecore-works` marketplace. Add it only if missing.
+
+  ```sh
+  codex plugin marketplace add FrameCoreWorks/framecore-works-creative-studio
+  codex plugin add toolbox@framecore-works
+  ```
+
+- For Toolbox alone, use its own marketplace.
+
+  ```sh
+  codex plugin marketplace add FrameCoreWorks/framecore-works-toolbox
+  codex plugin add toolbox@framecore-works-toolbox
+  ```
+
+Update through the selected marketplace with `codex plugin marketplace upgrade <marketplace>` and the matching `codex plugin add`. Confirm that the plugin is enabled and `toolbox:toolbox` is readable in a new session. Toolbox's own marketplace also lists third-party entries. Install only those with a documented Codex route, without adding a second Toolbox.
 
 ## Native entry with the complete bundle
 
