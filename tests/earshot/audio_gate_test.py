@@ -66,6 +66,14 @@ class ParseTest(unittest.TestCase):
             reading = {'integrated_lufs': -14, 'true_peak_db': -2, field: float('nan')}
             self.assertEqual(gate.master_verdict(reading, -14, 1, -1)['verdict'], 'FAIL')
 
+    def test_nonfinite_thresholds_cannot_disable_the_gate(self):
+        for text in ('nan', 'inf', '-1'):
+            with self.assertRaises(SystemExit) as error:
+                call(['master', 'unused.wav', '--tolerance', text])
+            self.assertEqual(error.exception.code, 2)
+        reading = {'integrated_lufs': -42, 'true_peak_db': -20}
+        self.assertEqual(gate.master_verdict(reading, -14, float('nan'), -1)['verdict'], 'FAIL')
+
     def test_master_verdict(self):
         ok = gate.master_verdict({'integrated_lufs': -14.3, 'true_peak_db': -1.2}, target=-14.0, tolerance=1.0, tp_max=-1.0)
         self.assertEqual(ok['verdict'], 'PASS')
@@ -107,6 +115,16 @@ class FfmpegTest(unittest.TestCase):
             self.assertAlmostEqual(measured['active_s'], active, places=3)
             self.assertNotIn('too_long', gate.sfx_flags(measured, 1.2))
         self.assertIn('too_quiet', gate.sfx_flags(gate.measure_sfx(silent), 1.2))
+
+    def test_digital_silence_is_not_a_gain_repair(self):
+        silent = make(self.dir / 'empty.wav', 'anullsrc=r=48000:cl=mono', seconds=3)
+        quiet = make(self.dir / 'soft.wav', 'sine=r=48000', 'volume=-36dB')
+        code, out, err = call(['screen', str(silent), str(quiet), '--json'])
+        self.assertEqual(code, 1, err)
+        data = json.loads(out, parse_constant=self.fail)
+        self.assertEqual([r['verdict'] for r in data['sounds']], ['reject', 'fix_gain'])
+        self.assertIn('silent', data['sounds'][0]['flags'])
+        self.assertIsNone(data['sounds'][0]['rms_db'])
 
     def test_split_bands_and_unlabelled_fallback_agree_on_the_first_track(self):
         path = self.dir / 'two.mkv'

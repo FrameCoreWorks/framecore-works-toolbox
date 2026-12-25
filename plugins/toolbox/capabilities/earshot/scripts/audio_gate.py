@@ -173,6 +173,9 @@ def sfx_flags(m, max_len):
         flags.append('too_long')
     if m.get('true_peak_db') is not None and m['true_peak_db'] > CLIP_TP_DB:
         flags.append('clipping')
+    # A finite but quiet signal can be amplified. Digital silence cannot.
+    if m.get('rms_db') == -math.inf:
+        flags.append('silent')
     rms_peak = m.get('rms_peak_db')
     if rms_peak is None or rms_peak < QUIET_RMS_DB:
         flags.append('too_quiet')
@@ -190,6 +193,15 @@ def files(paths):
             raise FileNotFoundError(f'not found: {p}')
 
 
+def json_values(value):
+    """FFmpeg reports silent levels as -inf. JSON uses null for an unavailable number."""
+    if isinstance(value, dict):
+        return {k: json_values(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [json_values(v) for v in value]
+    return None if isinstance(value, float) and not math.isfinite(value) else value
+
+
 def screen(args):
     bed = None
     if args.bed:
@@ -202,7 +214,7 @@ def screen(args):
         flags = sfx_flags(m, limit)
         m.update(max_len_s=limit, flags=flags,
                  verdict='reject' if set(flags) - {'too_quiet'} else 'fix_gain' if flags else 'keep')
-        if bed and bed['rms_db'] is not None and m['rms_peak_db'] is not None and not math.isinf(m['rms_peak_db']):
+        if bed and all(v is not None and math.isfinite(v) for v in (bed['rms_db'], m['rms_peak_db'])):
             m['gain_db'] = round(bed['rms_db'] + args.over_bed - m['rms_peak_db'], 1)
         rows.append(m)
     if not rows:
@@ -215,7 +227,7 @@ def screen(args):
               'rejected': sum(r['verdict'] == 'reject' for r in rows),
               'note': 'Measurements only; choose among kept effects by listening (Earshot rank/match) or by ear.'}
     if args.json:
-        print(json.dumps(report, indent=2))
+        print(json.dumps(json_values(report), indent=2, allow_nan=False))
     else:
         for r in rows:
             gain = f", gain {r['gain_db']:+.1f} dB" if 'gain_db' in r else ''
@@ -226,6 +238,8 @@ def screen(args):
 
 
 def master_verdict(m, target, tolerance, tp_max):
+    if not all(math.isfinite(x) for x in (target, tolerance, tp_max)) or tolerance < 0:
+        return {'verdict': 'FAIL', 'problems': ['invalid master thresholds']}
     problems = []
     lufs, tp = m.get('integrated_lufs'), m.get('true_peak_db')
     if lufs is None or not math.isfinite(lufs) or lufs < target - tolerance:
@@ -258,7 +272,7 @@ def master(args):
                               'loudnorm would fall back to dynamic compression: lower the peaks (limiter) or allow a '
                               'wider LRA first, then normalize linearly; check normalization_type after the fix')
     if args.json:
-        print(json.dumps(report, indent=2))
+        print(json.dumps(json_values(report), indent=2, allow_nan=False))
     else:
         print(f"{result['verdict']}: {m['integrated_lufs']} LUFS, true peak {m['true_peak_db']} dBTP, LRA {m['lra_lu']} LU "
               f"(target {args.target} +- {args.tolerance}, TP <= {args.tp_max}); loudnorm mode "
@@ -300,6 +314,10 @@ def main(argv=None):
     p = sub.add_parser('loudnorm-check')
     p.add_argument('log', type=Path)
     args = parser.parse_args(argv)
+    if any(isinstance(x, float) and not math.isfinite(x) for x in vars(args).values()):
+        parser.error('use finite numbers for audio settings')
+    if args.cmd == 'master' and args.tolerance < 0:
+        parser.error('--tolerance must be nonnegative')
     if not shutil.which('ffmpeg') and args.cmd != 'loudnorm-check':
         print(PREFIX + 'ffmpeg is not installed here', file=sys.stderr)
         return 1

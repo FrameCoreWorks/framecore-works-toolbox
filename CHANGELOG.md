@@ -1,5 +1,16 @@
 # Changes
 
+## Toolbox 1.25.4 — 2026-12-25
+
+Trigger: hostile post-release review of 1.25.3.
+
+- The audio gate rejects digital silence, reports unmeasurable levels as null and refuses a non-finite tolerance.
+- The Codex installer reads a skill name written on the line after its key, so it no longer installs a second copy.
+
+## RIFE wrapper 1.1.2
+
+- Give the fractional frame rate support shipped with Toolbox 1.25.3 its own wrapper version. The binary and model pins are unchanged.
+
 ## Toolbox 1.25.3 — 2026-12-25
 
 Trigger: the owner's full review of the plugins (Codex GPT-6.3 Astra analysis, reviewed patch by patch).

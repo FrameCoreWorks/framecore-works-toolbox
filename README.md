@@ -2,7 +2,7 @@
 
 A checked list of extra tools for **Claude, Codex and ChatGPT**, maintained by FrameCore Works. Type `toolbox` and you get a numbered list of plugins for design, writing, video, marketing and code; you say which numbers you want, and the assistant adds them. Every tool works without an account and without a required API key.
 
-**Current plugin version: 1.25.3.** Toolbox works on its own. It is also a companion of [FrameCore Works Creative Studio](https://github.com/FrameCoreWorks/framecore-works-creative-studio), which hands it sound work through the shared `framecore-task-result/1` contract.
+**Current plugin version: 1.25.4.** Toolbox works on its own. It is also a companion of [FrameCore Works Creative Studio](https://github.com/FrameCoreWorks/framecore-works-creative-studio), which hands it sound work through the shared `framecore-task-result/1` contract.
 
 **Install:** paste this repository's link into your assistant and ask it to install Toolbox; see [Install](#install) for each host.
 
@@ -28,7 +28,7 @@ Motion graphics tools live in [FrameMotion](https://github.com/FrameCoreWorks/fr
 | taste-skill | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | `f6b7657` (2.5.1) | Art direction for landing pages, product pages, dashboards and app screens, with openly licensed pictures and a real-browser check. | skill / skill + scripts / skill + scripts | [docs](docs/taste-skill.md) | [review](reviews/taste-skill.md) |
 | pinterest-references | [terryso/mcp-pinterest](https://github.com/terryso/mcp-pinterest) | `7a6667d` (1.2.0; our wrapper `plugins/pinterest-references`) | Moodboards and style, typography and composition references from public Pinterest pins, saved with pin link and author. **References only, not assets.** Needs Google Chrome and Node.js (npx). Explicit opt-in: Pinterest's terms restrict automated collection, so keep searches small. | skill (no search) / Unknown / skill + MCP | [docs](docs/pinterest-references.md) | [review](reviews/pinterest-references.md) |
 | pdf-design | [Georgi45/pdf-design](https://github.com/Georgi45/pdf-design) | `a4d5444` (1.2.0) | Client-ready PDFs designed page by page: offers, reports, one-pagers and 16:9 decks, with a check of every page. | skill / skill + scripts / skill + scripts | [docs](docs/pdf-design.md) | [review](reviews/pdf-design.md) |
-| rife-interpolate | [TNTwise/rife-ncnn-vulkan](https://github.com/TNTwise/rife-ncnn-vulkan) | `5eea93c` (20250112; our wrapper `plugins/rife-interpolate` 1.1.1) | Smoother video (24/30 to 60 fps), slow motion and filled-in low-frame-rate renders with RIFE on your graphics card. Downloads the pinned program once after your yes. | skill (no run) / Unknown / skill + script | [docs](docs/rife-interpolate.md) | [review](reviews/rife-interpolate.md) |
+| rife-interpolate | [TNTwise/rife-ncnn-vulkan](https://github.com/TNTwise/rife-ncnn-vulkan) | `5eea93c` (20250112; our wrapper `plugins/rife-interpolate` 1.1.2) | Smoother video (24/30 to 60 fps), slow motion and filled-in low-frame-rate renders with RIFE on your graphics card. Downloads the pinned program once after your yes. | skill (no run) / Unknown / skill + script | [docs](docs/rife-interpolate.md) | [review](reviews/rife-interpolate.md) |
 
 ### Dev tools
 
