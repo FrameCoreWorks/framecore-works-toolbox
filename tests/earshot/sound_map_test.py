@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import wave
 
 SCRIPTS = Path(__file__).resolve().parents[2] / 'plugins/toolbox/capabilities/earshot/scripts'
@@ -57,6 +58,21 @@ def noise(seconds, level, seed=2):
 
 def add(*tracks):
     return array.array('f', (sum(v) for v in zip(*tracks)))
+
+
+class Spectra(unittest.TestCase):
+    def test_pairs_partial_batches_and_no_numpy(self):
+        signal = noise(10, .1)
+        for length in (0, sm.SIZE, sm.SIZE + sm.HOP, sm.SIZE + sm.HOP + 1, sm.SIZE + 3 * sm.HOP, len(signal)):
+            x = signal[:length]
+            with mock.patch.dict(sys.modules, numpy=None):
+                expected = sm.spectra(x)
+            self.assertEqual(len(expected), len(range(0, length - sm.SIZE, sm.HOP)) // 2 * 2)
+            actual = sm.spectra(x)
+            self.assertEqual(len(actual), len(expected))
+            for a, b in zip(actual, expected):
+                self.assertEqual(len(a), sm.SIZE // 2)
+                self.assertLess(max(abs(x - y) for x, y in zip(a, b)), 1e-9)
 
 
 @unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'needs FFmpeg')
