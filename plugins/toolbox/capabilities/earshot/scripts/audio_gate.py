@@ -45,13 +45,18 @@ SILENCE_DB = -50
 TIMEOUT = 300
 
 
-def ffmpeg(path, af):
+def analysis_log(path, *args):
     """Run one ffmpeg analysis pass to null and return its log."""
-    cmd = ['ffmpeg', '-hide_banner', '-nostdin', '-nostats', '-i', str(path), '-vn', '-af', af, '-f', 'null', '-']
+    cmd = ['ffmpeg', '-hide_banner', '-nostdin', '-nostats', '-i', str(path), *args, '-f', 'null', '-']
     done = subprocess.run(cmd, capture_output=True, text=True, timeout=TIMEOUT)
     if done.returncode != 0:
         raise RuntimeError(f'ffmpeg could not read {path}: ' + (done.stderr.strip().splitlines() or ['no output'])[-1])
     return done.stderr
+
+
+def ffmpeg(path, af):
+    # Keep normal FFmpeg stream selection for masters and reference beds.
+    return analysis_log(path, '-vn', '-af', af)
 
 
 def number(text):
@@ -83,24 +88,30 @@ def parse_loudnorm(log):
     return json.loads(blocks[-1]) if blocks else None
 
 
-def duration(path):
-    done = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(path)],
+def audio_info(path):
+    done = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries',
+                           'stream=sample_rate,duration:format=duration', '-of', 'json', str(path)],
                           capture_output=True, text=True, timeout=TIMEOUT)
-    try:
-        return float(done.stdout.strip())
-    except ValueError:
-        return None
+    info = json.loads(done.stdout or '{}')
+    stream = next(iter(info.get('streams', [])), {})
+    total = stream.get('duration') or info.get('format', {}).get('duration')
+    return (float(total) if total and total != 'N/A' else None), int(stream.get('sample_rate') or 0)
 
 
-def active_length(log, total):
-    """Seconds until the trailing silence (under SILENCE_DB) starts; the whole file when it never goes quiet."""
-    starts = [float(x) for x in re.findall(r'silence_start:\s*(\S+)', log)]
-    ends = [float(x) for x in re.findall(r'silence_end:\s*(\S+)', log)]
-    if total is None:
-        return None
-    if starts and len(starts) > len(ends):
-        return round(max(0.0, starts[-1]), 3)
-    return round(total, 3)
+def active_length(log, total, decoded=None):
+    """Seconds to the last quiet tail. FFmpeg can close that silence at decoded EOF."""
+    opened = None
+    for edge, value in re.findall(r'silence_(start|end):\s*(\S+)', log):
+        if edge == 'start':
+            opened = float(value)
+        elif opened is not None:
+            end = decoded if decoded is not None else total
+            # Permit the rounding of the printed timestamps, not a whole audio packet.
+            if end is None or abs(float(value) - end) > .0005:
+                opened = None
+    if opened is not None:
+        return round(max(0.0, opened), 3)
+    return round(total, 3) if total is not None else None
 
 
 def share(band_db, full_db):
@@ -109,13 +120,37 @@ def share(band_db, full_db):
     return round(min(1.0, 10 ** ((band_db - full_db) / 10)), 3)
 
 
+def sfx_logs(path):
+    """Read the first track once. Older builds may lack instance labels in their summaries."""
+    full = f'ebur128=peak=true,silencedetect=n={SILENCE_DB}dB:d=0.05'
+    low = f'lowpass=f={LOW_HZ},lowpass=f={LOW_HZ}'
+    high = f'highpass=f={HIGH_HZ},highpass=f={HIGH_HZ}'
+    graph = (f'[0:a:0]asetpts=PTS-STARTPTS,asplit=3[f][l][h];[f]astats@all,{full}[a];'
+             f'[l]{low},astats@low[b];[h]{high},astats@high[c]')
+    try:
+        log = analysis_log(path, '-filter_complex', graph, '-map', '[a]', '-map', '[b]', '-map', '[c]')
+    except RuntimeError:
+        log = ''
+    bands = ['\n'.join(line for line in log.splitlines() if f'[astats@{name} ' in line)
+             for name in ('all', 'low', 'high')]
+    if all('Overall' in band and 'RMS level dB:' in band for band in bands) and 'RMS peak dB:' in bands[0] and 'True peak:' in log:
+        return log, *bands
+
+    def first_track(chain):
+        return analysis_log(path, '-map', '0:a:0', '-af', chain)
+
+    log = first_track('asetpts=PTS-STARTPTS,astats,' + full)
+    return log, log, first_track(low + ',astats'), first_track(high + ',astats')
+
+
 def measure_sfx(path):
-    total = duration(path)
-    full = ffmpeg(path, f'astats,ebur128=peak=true,silencedetect=n={SILENCE_DB}dB:d=0.05')
-    low = astats(ffmpeg(path, f'lowpass=f={LOW_HZ},lowpass=f={LOW_HZ},astats'))
-    high = astats(ffmpeg(path, f'highpass=f={HIGH_HZ},highpass=f={HIGH_HZ},astats'))
-    stats, loud = astats(full), ebur128(full)
-    return {'file': str(path), 'duration_s': round(total, 3) if total else None, 'active_s': active_length(full, total),
+    total, rate = audio_info(path)
+    log, full, bass, treble = sfx_logs(path)
+    stats, low, high = map(astats, (full, bass, treble))
+    loud = ebur128(log)
+    count = last(r'Number of samples:\s*(\d+)', full)
+    decoded = count / rate if count is not None and rate else None
+    return {'file': str(path), 'duration_s': round(total, 3) if total is not None else None, 'active_s': active_length(log, total, decoded),
             'rms_db': stats['rms_db'], 'rms_peak_db': stats['rms_peak_db'], 'true_peak_db': loud['true_peak_db'],
             'low_share': share(low['rms_db'], stats['rms_db']), 'high_share': share(high['rms_db'], stats['rms_db'])}
 
@@ -133,7 +168,7 @@ def sfx_flags(m, max_len):
         flags.append('boomy')
     if m.get('high_share', 0) > HISSY_SHARE:
         flags.append('hissy')
-    length = m.get('active_s') or m.get('duration_s')
+    length = m['active_s'] if m.get('active_s') is not None else m.get('duration_s')
     if length is not None and length > max_len:
         flags.append('too_long')
     if m.get('true_peak_db') is not None and m['true_peak_db'] > CLIP_TP_DB:
